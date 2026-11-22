@@ -231,9 +231,9 @@
             </div>
         </div>
 
-        <div class="container">
-            <div class="row">
-                <div class="col p-1">
+        <div class="container-fluid">
+            <div class="row m-auto">
+                <div class="col d-flex align-items-center flex-column p-1">
                     <div class="card">
                         <img src="{{ asset('image/foto1.jpg') }}" class="card-img-top" alt="...">
                         <div class="card-body">
@@ -243,7 +243,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col p-1">
+                <div class="col d-flex align-items-center flex-column p-1">
                     <div class="card">
                         <img src="{{ asset('image/foto2.jpg') }}" class="card-img-top" alt="...">
                         <div class="card-body">
@@ -253,7 +253,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col p-1">
+                <div class="col d-flex align-items-center flex-column p-1">
                     <div class="card">
                         <img src="{{ asset('image/foto3.jpg') }}" class="card-img-top" alt="...">
                         <div class="card-body">
@@ -263,7 +263,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col p-1">
+                <div class="col d-flex align-items-center flex-column p-1">
                     <div class="card">
                         <img src="{{ asset('image/foto1.jpg') }}" class="card-img-top" alt="...">
                         <div class="card-body">
@@ -273,7 +273,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col p-1">
+                <div class="col d-flex align-items-center flex-column p-1">
                     <div class="card">
                         <img src="{{ asset('image/foto2.jpg') }}" class="card-img-top" alt="...">
                         <div class="card-body">
