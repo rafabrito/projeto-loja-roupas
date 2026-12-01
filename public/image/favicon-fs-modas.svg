@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#181A1F" stroke="#E2B96F" stroke-width="2.5"/>
+  <path d="M 32 18 C 32 13.5 36.2 12 38 14.2 C 39.4 16 37.2 18 32 19.2 M 15 27.5 L 32 19.2 L 49 27.5"
+        fill="none" stroke="#E2B96F" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="32" y="50"
+        text-anchor="middle"
+        font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+        font-size="25"
+        font-weight="800"
+        letter-spacing="1.5"
+        fill="#FFFFFF">FS</text>
+</svg>

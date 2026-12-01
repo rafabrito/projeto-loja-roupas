@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 48" width="210" height="48" role="img" aria-label="FS Modas">
+  <!-- Emblema minimalista de cabide + monograma FS -->
+  <rect x="4" y="5" width="38" height="38" rx="9" fill="#1F242B" stroke="#E2B96F" stroke-width="1.4"/>
+  <path d="M 23 13 C 23 10.6 25.2 9.8 26.2 11 C 27 12 25.8 13 23 13.6 M 13 18.5 L 23 13.6 L 33 18.5"
+        fill="none" stroke="#E2B96F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="23" y="35"
+        text-anchor="middle"
+        font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+        font-size="16"
+        font-weight="700"
+        letter-spacing="1"
+        fill="#FFFFFF">FS</text>
+
+  <!-- Tipografia limpa FS MODAS -->
+  <text x="54" y="27"
+        font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+        font-size="20"
+        font-weight="800"
+        letter-spacing="0.5"
+        fill="#FFFFFF">FS</text>
+  <text x="84" y="27"
+        font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+        font-size="20"
+        font-weight="300"
+        letter-spacing="3.5"
+        fill="#F1F3F5">MODAS</text>
+
+  <!-- Linha dourada sutil e subtítulo -->
+  <line x1="54" y1="33" x2="195" y2="33" stroke="#E2B96F" stroke-width="1" stroke-opacity="0.8"/>
+  <text x="54" y="42"
+        font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+        font-size="7.5"
+        font-weight="500"
+        letter-spacing="3.5"
+        fill="#CBD5E1">MODA &amp; ESTILO</text>
+</svg>
