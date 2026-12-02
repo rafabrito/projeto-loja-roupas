@@ -191,13 +191,13 @@
                         </div>
                         <div class="carousel-inner">
                             <div class="carousel-item active">
-                                <img src="{{ asset('image/banner1.png') }}" class="d-block w-100 carousel-image" width="1200" height="400" fetchpriority="high" alt="Nova coleção de roupas FS Modas com peças masculinas e femininas em promoção">
+                                <img src="{{ asset('image/banner1_safezone.jpg') }}" class="d-block w-100 carousel-image" width="1200" height="400" fetchpriority="high" alt="Nova coleção de roupas FS Modas com peças masculinas e femininas em promoção">
                             </div>
                             <div class="carousel-item">
-                                <img src="{{ asset('image/banner2.png') }}" class="d-block w-100 carousel-image" width="1200" height="400" loading="lazy" alt="Lançamentos de jaquetas, camisetas e moda casual na FS Modas">
+                                <img src="{{ asset('image/banner2_final.jpg') }}" class="d-block w-100 carousel-image" width="1200" height="400" loading="lazy" alt="Lançamentos de jaquetas, camisetas e moda casual na FS Modas">
                             </div>
                             <div class="carousel-item">
-                                <img src="{{ asset('image/banner3.png') }}" class="d-block w-100 carousel-image" width="1200" height="400" loading="lazy" alt="Ofertas especiais com parcelamento e pagamento via Pix na FS Modas">
+                                <img src="{{ asset('image/banner3_safezone.jpg') }}" class="d-block w-100 carousel-image" width="1200" height="400" loading="lazy" alt="Ofertas especiais com parcelamento e pagamento via Pix na FS Modas">
                             </div>
                         </div>
                         <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
