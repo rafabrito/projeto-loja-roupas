@@ -4,6 +4,7 @@ namespace Database\Factories;
 
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Str;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Categoria>
@@ -34,6 +35,8 @@ class CategoriaFactory extends Factory
         return [
             'nome_categoria' => $nome,
             'imagem_categoria' =>  $imagens ? fake()->randomElement($imagens) : null,
+            'slug' => Str::slug($nome),
+            'ativo' => true,
         ];
     }
 }

@@ -14,11 +14,11 @@ return new class extends Migration
         Schema::create('produtos', function (Blueprint $table) {
             $table->id();
             $table->string('nome_produto', 50);
+            $table->string('slug', 50);
             $table->string('descricao', 200);
+            $table->decimal('preco_base',10,2);
             $table->string('genero', 50);
-            $table->decimal('preco',10,2);
-            $table->boolean('em_destaque');
-            $table->boolean('visivel');
+            $table->boolean('ativo');
             $table->timestamp('deleted_at');
             $table->timestamps();
 

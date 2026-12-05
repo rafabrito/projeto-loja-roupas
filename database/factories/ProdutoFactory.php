@@ -5,6 +5,7 @@ namespace Database\Factories;
 use App\Models\Categoria;
 use App\Models\Produto;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Str;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Produto>
@@ -33,11 +34,11 @@ class ProdutoFactory extends Factory
         return [
             'categoria_id' => Categoria::factory(),
             'nome_produto' => $nome,
+            'slug' => Str::slug($nome) . '-' . fake()->unique()->numberBetween(100, 9999),
             'descricao' => fake()->sentence(12),
+            'preco_base' => $preco,
             'genero' => fake()->randomElement($genero),
-            'preco' => $preco,
-            'em_destaque' => fake()->boolean(25),
-            'visivel' => true,
+            'ativo' => true,
         ];
     }
 }

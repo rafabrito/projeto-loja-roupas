@@ -15,6 +15,8 @@ return new class extends Migration
             $table->id();
             $table->string('nome_categoria', 50);
             $table->string('imagem_categoria', 200);
+            $table->string('slug', 50);
+            $table->boolean('ativo');
             $table->timestamps();
         });
     }

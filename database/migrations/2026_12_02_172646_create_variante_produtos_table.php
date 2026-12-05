@@ -13,10 +13,12 @@ return new class extends Migration
     {
         Schema::create('variante_produtos', function (Blueprint $table) {
             $table->id();
+            $table->string('sku', 50);
             $table->string('tamanho', 2);
             $table->string('nome_cor', 20);
             $table->string('hex_cor', 10);
             $table->string('imagem', 200);
+            $table->decimal('preco',10,2)->nullable();
             $table->integer('stock');
             $table->timestamps();
 
