@@ -218,188 +218,24 @@
                 <h2 id="titulo-categorias" class="h5 fw-bold mb-3">Navegue por Categorias</h2>
                 <div id="carouselExample" class="carousel slide px-4 px-md-5">
                     <div class="carousel-inner" id="option_carousel">
-                        <div class="carousel-item active">
-                            <div class="categories">
-                                <div class="category-body">
-                                    <a href="{{ url('/categorias/camisetas') }}" class="text-decoration-none text-dark text-center">
-                                        <div class="category-image">
-                                            <img src="{{ asset('image/foto1.jpg') }}" alt="Categoria Camisetas masculinas e femininas" width="70" height="70" loading="lazy">
-                                        </div>
-                                        <div class="category-label mt-1">
-                                            <p><small>Camisetas</small></p>
-                                        </div>
-                                    </a>
-                                </div>
-
-                                <div class="category-body">
-                                    <a href="{{ url('/categorias/vestidos') }}" class="text-decoration-none text-dark text-center">
-                                        <div class="category-image">
-                                            <img src="{{ asset('image/foto2.jpg') }}" alt="Categoria Vestidos casuais e elegantes" width="70" height="70" loading="lazy">
-                                        </div>
-                                        <div class="category-label mt-1">
-                                            <p><small>Vestidos</small></p>
-                                        </div>
-                                    </a>
-                                </div>
-
-                                <div class="category-body">
-                                    <a href="{{ url('/categorias/calcas-jeans') }}" class="text-decoration-none text-dark text-center">
-                                        <div class="category-image">
-                                            <img src="{{ asset('image/foto3.jpg') }}" alt="Categoria Calças Jeans" width="70" height="70" loading="lazy">
-                                        </div>
-                                        <div class="category-label mt-1">
-                                            <p><small>Calças Jeans</small></p>
-                                        </div>
-                                    </a>
-                                </div>
-
-                                <div class="category-body">
-                                    <a href="{{ url('/categorias/jaquetas') }}" class="text-decoration-none text-dark text-center">
-                                        <div class="category-image">
-                                            <img src="{{ asset('image/foto1.jpg') }}" alt="Categoria Jaquetas e Casacos" width="70" height="70" loading="lazy">
-                                        </div>
-                                        <div class="category-label mt-1">
-                                            <p><small>Jaquetas</small></p>
-                                        </div>
-                                    </a>
-                                </div>
-
-                                <div class="category-body">
-                                    <a href="{{ url('/categorias/moletons') }}" class="text-decoration-none text-dark text-center">
-                                        <div class="category-image">
-                                            <img src="{{ asset('image/foto2.jpg') }}" alt="Categoria Moletons unissex" width="70" height="70" loading="lazy">
-                                        </div>
-                                        <div class="category-label mt-1">
-                                            <p><small>Moletons</small></p>
-                                        </div>
-                                    </a>
-                                </div>
-
-                                <div class="category-body">
-                                    <a href="{{ url('/categorias/camisas') }}" class="text-decoration-none text-dark text-center">
-                                        <div class="category-image">
-                                            <img src="{{ asset('image/foto3.jpg') }}" alt="Categoria Camisas sociais e casuais" width="70" height="70" loading="lazy">
-                                        </div>
-                                        <div class="category-label mt-1">
-                                            <p><small>Camisas</small></p>
-                                        </div>
-                                    </a>
-                                </div>
-
-                                <div class="category-body">
-                                    <a href="{{ url('/categorias/saias') }}" class="text-decoration-none text-dark text-center">
-                                        <div class="category-image">
-                                            <img src="{{ asset('image/foto1.jpg') }}" alt="Categoria Saias midi e curtas" width="70" height="70" loading="lazy">
-                                        </div>
-                                        <div class="category-label mt-1">
-                                            <p><small>Saias</small></p>
-                                        </div>
-                                    </a>
-                                </div>
-
-                                <div class="category-body">
-                                    <a href="{{ url('/categorias/moda-fitness') }}" class="text-decoration-none text-dark text-center">
-                                        <div class="category-image">
-                                            <img src="{{ asset('image/foto2.jpg') }}" alt="Categoria Moda Fitness e esportiva" width="70" height="70" loading="lazy">
-                                        </div>
-                                        <div class="category-label mt-1">
-                                            <p><small>Moda Fitness</small></p>
-                                        </div>
-                                    </a>
+                        @foreach($categorias as $index => $grupo_categoria)
+                            <div class="carousel-item @if($index == 0) active @endif">
+                                <div class="categories">
+                                    @foreach($grupo_categoria as $categoria)
+                                    <div class="category-body">
+                                        <a href="{{ url('/categorias/camisetas') }}" class="text-decoration-none text-dark text-center">
+                                            <div class="category-image">
+                                                <img src="{{ asset('storage/' . $categoria->imagem_categoria) }}" alt="Categoria Camisetas masculinas e femininas" width="70" height="70" loading="lazy">
+                                            </div>
+                                            <div class="category-label mt-1">
+                                                <p><small>{{ $categoria->nome_categoria }}</small></p>
+                                            </div>
+                                        </a>
+                                    </div>
+                                    @endforeach
                                 </div>
                             </div>
-                        </div>
-                        <div class="carousel-item">
-                            <div class="categories">
-                                <div class="category-body">
-                                    <a href="{{ url('/categorias/acessorios') }}" class="text-decoration-none text-dark text-center">
-                                        <div class="category-image">
-                                            <img src="{{ asset('image/foto3.jpg') }}" alt="Categoria Acessórios de moda" width="70" height="70" loading="lazy">
-                                        </div>
-                                        <div class="category-label mt-1">
-                                            <p><small>Acessórios</small></p>
-                                        </div>
-                                    </a>
-                                </div>
-
-                                <div class="category-body">
-                                    <a href="{{ url('/categorias/calcados') }}" class="text-decoration-none text-dark text-center">
-                                        <div class="category-image">
-                                            <img src="{{ asset('image/foto1.jpg') }}" alt="Categoria Calçados e tênis" width="70" height="70" loading="lazy">
-                                        </div>
-                                        <div class="category-label mt-1">
-                                            <p><small>Calçados</small></p>
-                                        </div>
-                                    </a>
-                                </div>
-
-                                <div class="category-body">
-                                    <a href="{{ url('/categorias/blazers') }}" class="text-decoration-none text-dark text-center">
-                                        <div class="category-image">
-                                            <img src="{{ asset('image/foto2.jpg') }}" alt="Categoria Blazers e alfaiataria" width="70" height="70" loading="lazy">
-                                        </div>
-                                        <div class="category-label mt-1">
-                                            <p><small>Blazers</small></p>
-                                        </div>
-                                    </a>
-                                </div>
-
-                                <div class="category-body">
-                                    <a href="{{ url('/categorias/shorts-bermudas') }}" class="text-decoration-none text-dark text-center">
-                                        <div class="category-image">
-                                            <img src="{{ asset('image/foto3.jpg') }}" alt="Categoria Shorts e Bermudas" width="70" height="70" loading="lazy">
-                                        </div>
-                                        <div class="category-label mt-1">
-                                            <p><small>Shorts</small></p>
-                                        </div>
-                                    </a>
-                                </div>
-
-                                <div class="category-body">
-                                    <a href="{{ url('/categorias/tricos-malhas') }}" class="text-decoration-none text-dark text-center">
-                                        <div class="category-image">
-                                            <img src="{{ asset('image/foto1.jpg') }}" alt="Categoria Tricôs e Malhas" width="70" height="70" loading="lazy">
-                                        </div>
-                                        <div class="category-label mt-1">
-                                            <p><small>Tricôs</small></p>
-                                        </div>
-                                    </a>
-                                </div>
-
-                                <div class="category-body">
-                                    <a href="{{ url('/categorias/moda-praia') }}" class="text-decoration-none text-dark text-center">
-                                        <div class="category-image">
-                                            <img src="{{ asset('image/foto2.jpg') }}" alt="Categoria Moda Praia" width="70" height="70" loading="lazy">
-                                        </div>
-                                        <div class="category-label mt-1">
-                                            <p><small>Moda Praia</small></p>
-                                        </div>
-                                    </a>
-                                </div>
-
-                                <div class="category-body">
-                                    <a href="{{ url('/categorias/lingerie-pijamas') }}" class="text-decoration-none text-dark text-center">
-                                        <div class="category-image">
-                                            <img src="{{ asset('image/foto3.jpg') }}" alt="Categoria Lingerie e Pijamas" width="70" height="70" loading="lazy">
-                                        </div>
-                                        <div class="category-label mt-1">
-                                            <p><small>Pijamas</small></p>
-                                        </div>
-                                    </a>
-                                </div>
-
-                                <div class="category-body">
-                                    <a href="{{ url('/categorias/bolsas-mochilas') }}" class="text-decoration-none text-dark text-center">
-                                        <div class="category-image">
-                                            <img src="{{ asset('image/foto1.jpg') }}" alt="Categoria Bolsas e Mochilas" width="70" height="70" loading="lazy">
-                                        </div>
-                                        <div class="category-label mt-1">
-                                            <p><small>Bolsas</small></p>
-                                        </div>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
+                        @endforeach
                     </div>
                     <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
                         <span class="carousel-control-prev-icon" aria-hidden="true"></span>
@@ -424,14 +260,14 @@
                             <div class="row g-3">
                                 <article class="col-6">
                                     <a href="{{ url('/colecoes/outono-inverno') }}" class="text-decoration-none text-dark d-block">
-                                        <img src="{{ asset('image/foto1.jpg') }}" class="rounded-2 collection-thumb" width="240" height="145" loading="lazy" alt="Look completo da Coleção Outono Inverno 2026 FS Modas">
+                                        <img src="{{ asset('storage/tendencia_selecao/tendencia1.jpg') }}" class="rounded-2 collection-thumb" width="240" height="145" loading="lazy" alt="Look completo da Coleção Outono Inverno 2026 FS Modas">
                                         <h3 class="h6 fw-semibold mt-2 mb-1">Coleção Outono/Inverno</h3>
                                         <p class="small text-body-secondary mb-0">Jaquetas e tricôs confortáveis.</p>
                                     </a>
                                 </article>
                                 <article class="col-6">
                                     <a href="{{ url('/colecoes/basicos-essenciais') }}" class="text-decoration-none text-dark d-block">
-                                        <img src="{{ asset('image/foto2.jpg') }}" class="rounded-2 collection-thumb" width="240" height="145" loading="lazy" alt="Camisetas e peças básicas em algodão FS Modas">
+                                        <img src="{{ asset('storage/tendencia_selecao/tendencia2.jpg') }}" class="rounded-2 collection-thumb" width="240" height="145" loading="lazy" alt="Camisetas e peças básicas em algodão FS Modas">
                                         <h3 class="h6 fw-semibold mt-2 mb-1">Básicos Essenciais</h3>
                                         <p class="small text-body-secondary mb-0">Camisetas 100% algodão para o dia a dia.</p>
                                     </a>
@@ -449,14 +285,14 @@
                             <div class="row g-3">
                                 <article class="col-6">
                                     <a href="{{ url('/colecoes/streetwear') }}" class="text-decoration-none text-dark d-block">
-                                        <img src="{{ asset('image/foto3.jpg') }}" class="rounded-2 collection-thumb" width="240" height="145" loading="lazy" alt="Peças urbanas da Coleção Streetwear FS Modas">
+                                        <img src="{{ asset('storage/tendencia_selecao/selecao_especial1.jpg') }}" class="rounded-2 collection-thumb" width="240" height="145" loading="lazy" alt="Peças urbanas da Coleção Streetwear FS Modas">
                                         <h3 class="h6 fw-semibold mt-2 mb-1">Tendências Streetwear</h3>
                                         <p class="small text-body-secondary mb-0">Modelagens oversized e estilo urbano.</p>
                                     </a>
                                 </article>
                                 <article class="col-6">
                                     <a href="{{ url('/colecoes/alfaiataria') }}" class="text-decoration-none text-dark d-block">
-                                        <img src="{{ asset('image/foto1.jpg') }}" class="rounded-2 collection-thumb" width="240" height="145" loading="lazy" alt="Calças e blazers da linha Alfaiataria e Elegância FS Modas">
+                                        <img src="{{ asset('storage/tendencia_selecao/selecao_especial2.jpg') }}" class="rounded-2 collection-thumb" width="240" height="145" loading="lazy" alt="Calças e blazers da linha Alfaiataria e Elegância FS Modas">
                                         <h3 class="h6 fw-semibold mt-2 mb-1">Alfaiataria &amp; Elegância</h3>
                                         <p class="small text-body-secondary mb-0">Cortes sofisticados para trabalho e eventos.</p>
                                     </a>
@@ -470,77 +306,28 @@
             <section class="container-fluid px-3 px-lg-4 mt-4" aria-labelledby="titulo-produtos">
                 <h2 id="titulo-produtos" class="h4 fw-bold text-center mb-3">Produtos em Destaque</h2>
                 <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5 g-3 m-auto" id="clothes">
-                    <div class="col d-flex align-items-center flex-column p-1">
-                        <article class="card">
-                            <a href="{{ url('/produtos/camiseta-oversized-algodao-premium') }}">
-                                <img src="{{ asset('image/foto1.jpg') }}" class="card-img-top" width="216" height="250" loading="lazy" alt="Camiseta Oversized Algodão Premium cor preta">
-                            </a>
-                            <div class="card-body">
-                                <h3 class="card-title fs-6 fw-normal text-truncate mb-1">
-                                    <a href="{{ url('/produtos/camiseta-oversized-algodao-premium') }}" class="text-decoration-none text-dark">Camiseta Oversized Algodão Premium</a>
-                                </h3>
-                                <p class="card-text fw-bold fs-5">R$ 120,00</p>
-                                <a href="{{ url('/carrinho/adicionar/1') }}" class="btn btn-dark btn-float" aria-label="Adicionar Camiseta Oversized ao carrinho"><i class="fa fa-cart-plus" aria-hidden="true"></i></a>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col d-flex align-items-center flex-column p-1">
-                        <article class="card">
-                            <a href="{{ url('/produtos/jaqueta-jeans-classica-azul') }}">
-                                <img src="{{ asset('image/foto2.jpg') }}" class="card-img-top" width="216" height="250" loading="lazy" alt="Jaqueta Jeans Clássica Azul unissex">
-                            </a>
-                            <div class="card-body">
-                                <h3 class="card-title fs-6 fw-normal text-truncate mb-1">
-                                    <a href="{{ url('/produtos/jaqueta-jeans-classica-azul') }}" class="text-decoration-none text-dark">Jaqueta Jeans Clássica Azul</a>
-                                </h3>
-                                <p class="card-text fw-bold fs-5">R$ 249,90</p>
-                                <a href="{{ url('/carrinho/adicionar/2') }}" class="btn btn-dark btn-float" aria-label="Adicionar Jaqueta Jeans ao carrinho"><i class="fa fa-cart-plus" aria-hidden="true"></i></a>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col d-flex align-items-center flex-column p-1">
-                        <article class="card">
-                            <a href="{{ url('/produtos/vestido-midi-canelado-preto') }}">
-                                <img src="{{ asset('image/foto3.jpg') }}" class="card-img-top" width="216" height="250" loading="lazy" alt="Vestido Midi Canelado Preto feminino">
-                            </a>
-                            <div class="card-body">
-                                <h3 class="card-title fs-6 fw-normal text-truncate mb-1">
-                                    <a href="{{ url('/produtos/vestido-midi-canelado-preto') }}" class="text-decoration-none text-dark">Vestido Midi Canelado Preto</a>
-                                </h3>
-                                <p class="card-text fw-bold fs-5">R$ 189,90</p>
-                                <a href="{{ url('/carrinho/adicionar/3') }}" class="btn btn-dark btn-float" aria-label="Adicionar Vestido Midi ao carrinho"><i class="fa fa-cart-plus" aria-hidden="true"></i></a>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col d-flex align-items-center flex-column p-1">
-                        <article class="card">
-                            <a href="{{ url('/produtos/moletom-canguru-unissex') }}">
-                                <img src="{{ asset('image/foto1.jpg') }}" class="card-img-top" width="216" height="250" loading="lazy" alt="Moletom Canguru Unissex com capuz">
-                            </a>
-                            <div class="card-body">
-                                <h3 class="card-title fs-6 fw-normal text-truncate mb-1">
-                                    <a href="{{ url('/produtos/moletom-canguru-unissex') }}" class="text-decoration-none text-dark">Moletom Canguru Unissex</a>
-                                </h3>
-                                <p class="card-text fw-bold fs-5">R$ 159,90</p>
-                                <a href="{{ url('/carrinho/adicionar/4') }}" class="btn btn-dark btn-float" aria-label="Adicionar Moletom Canguru ao carrinho"><i class="fa fa-cart-plus" aria-hidden="true"></i></a>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col d-flex align-items-center flex-column p-1">
-                        <article class="card">
-                            <a href="{{ url('/produtos/calca-alfaiataria-slim') }}">
-                                <img src="{{ asset('image/foto2.jpg') }}" class="card-img-top" width="216" height="250" loading="lazy" alt="Calça Alfaiataria Slim corte reto">
-                            </a>
-                            <div class="card-body">
-                                <h3 class="card-title fs-6 fw-normal text-truncate mb-1">
-                                    <a href="{{ url('/produtos/calca-alfaiataria-slim') }}" class="text-decoration-none text-dark">Calça Alfaiataria Slim</a>
-                                </h3>
-                                <p class="card-text fw-bold fs-5">R$ 199,90</p>
-                                <a href="{{ url('/carrinho/adicionar/5') }}" class="btn btn-dark btn-float" aria-label="Adicionar Calça Alfaiataria ao carrinho"><i class="fa fa-cart-plus" aria-hidden="true"></i></a>
-                            </div>
-                        </article>
-                    </div>
+                    @foreach($produtos as $produto)
+                    
+                        <div class="col d-flex align-items-center flex-column p-1">
+                            <article class="card">
+                                <a href="{{ url('/produtos/camiseta-oversized-algodao-premium') }}">
+                                    <img src="{{ asset('storage/' . $produto['primeiraVariante']->imagem) }}" class="card-img-top" width="216" height="250" loading="lazy" alt="Camiseta Oversized Algodão Premium cor preta">
+                                </a>
+                                <div class="card-body">
+                                    <h3 class="card-title fs-6 fw-normal text-truncate mb-1">
+                                        <a href="{{ url('/produtos/camiseta-oversized-algodao-premium') }}" class="text-decoration-none text-dark">Camiseta Oversized Algodão Premium</a>
+                                    </h3>
+                                    <p class="card-text fw-bold fs-5">R$ {{ number_format($produto->preco_base,2,",",".") }}</p>
+                                    <a href="{{ url('/carrinho/adicionar/'.$produto->id) }}" class="btn btn-dark btn-float" aria-label="Adicionar Camiseta Oversized ao carrinho"><i class="fa fa-cart-plus" aria-hidden="true"></i></a>
+                                </div>
+                            </article>
+                        </div>
+                    @endforeach
                 </div>
+
+                <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5 g-3 m-auto d-flex justify-content-center">
+                    <button class="btn btn-dark">Ver mais <i class="fa-solid fa-chevron-down"></i></button>
+                </div> 
             </section>
         </main>
 
