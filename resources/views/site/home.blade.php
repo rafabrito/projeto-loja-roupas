@@ -26,159 +26,104 @@
         <link rel="stylesheet" href="{{ asset('css/all.min.css') }}">
         <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 
-        <script type="application/ld+json">
-        {
-            "@context": "https://schema.org",
-            "@graph": [
-                {
-                    "@type": "ClothingStore",
-                    "@id": "{{ url('/') }}#store",
-                    "name": "FS Modas",
-                    "url": "{{ url('/') }}",
-                    "image": "{{ asset('image/banner1.png') }}",
-                    "description": "Loja online de roupas masculinas, femininas e acessórios com entrega para todo o Brasil.",
-                    "currenciesAccepted": "BRL",
-                    "paymentAccepted": "Pix, Cartão de Crédito, PayPal"
-                },
-                {
-                    "@type": "WebSite",
-                    "@id": "{{ url('/') }}#website",
-                    "url": "{{ url('/') }}",
-                    "name": "FS Modas",
-                    "inLanguage": "{{ str_replace('_', '-', app()->getLocale()) }}",
-                    "potentialAction": {
-                        "@type": "SearchAction",
-                        "target": "{{ url('/busca') }}?q={search_term_string}",
-                        "query-input": "required name=search_term_string"
-                    }
-                },
-                {
-                    "@type": "ItemList",
-                    "name": "Produtos em Destaque",
-                    "itemListElement": [
-                        {
-                            "@type": "ListItem",
-                            "position": 1,
-                            "item": {
-                                "@type": "Product",
-                                "name": "Camiseta Oversized Algodão Premium",
-                                "image": "{{ asset('image/foto1.jpg') }}",
-                                "url": "{{ url('/produtos/camiseta-oversized-algodao-premium') }}",
-                                "offers": {
-                                    "@type": "Offer",
-                                    "priceCurrency": "BRL",
-                                    "price": "120.00",
-                                    "availability": "https://schema.org/InStock"
-                                }
-                            }
-                        },
-                        {
-                            "@type": "ListItem",
-                            "position": 2,
-                            "item": {
-                                "@type": "Product",
-                                "name": "Jaqueta Jeans Clássica Azul",
-                                "image": "{{ asset('image/foto2.jpg') }}",
-                                "url": "{{ url('/produtos/jaqueta-jeans-classica-azul') }}",
-                                "offers": {
-                                    "@type": "Offer",
-                                    "priceCurrency": "BRL",
-                                    "price": "249.90",
-                                    "availability": "https://schema.org/InStock"
-                                }
-                            }
-                        },
-                        {
-                            "@type": "ListItem",
-                            "position": 3,
-                            "item": {
-                                "@type": "Product",
-                                "name": "Vestido Midi Canelado Preto",
-                                "image": "{{ asset('image/foto3.jpg') }}",
-                                "url": "{{ url('/produtos/vestido-midi-canelado-preto') }}",
-                                "offers": {
-                                    "@type": "Offer",
-                                    "priceCurrency": "BRL",
-                                    "price": "189.90",
-                                    "availability": "https://schema.org/InStock"
-                                }
-                            }
-                        }
-                    ]
+        @php
+            $homeUrl = url('/');
+            $locale = str_replace('_', '-', app()->getLocale());
+            $homeItems = [];
+
+            foreach ($produtos as $index => $produto) {
+                $imagemProduto = $produto->primeiraVariante?->imagem
+                    ? asset('storage/' . $produto->primeiraVariante->imagem)
+                    : asset('image/banner1.png');
+
+                $productNode = [
+                    '@type' => 'Product',
+                    'name' => $produto->nome_produto,
+                    'image' => $imagemProduto,
+                    'url' => url('/produtos/' . \Illuminate\Support\Str::slug($produto->nome_produto)),
+                    'offers' => [
+                        '@type' => 'Offer',
+                        'priceCurrency' => 'BRL',
+                        'price' => number_format((float) $produto->preco_base, 2, '.', ''),
+                        'availability' => 'https://schema.org/InStock',
+                        'seller' => [
+                            '@id' => $homeUrl . '#store',
+                        ],
+                    ],
+                ];
+
+                if (!empty($produto->descricao)) {
+                    $productNode['description'] = $produto->descricao;
                 }
-            ]
-        }
-        </script>
+
+                $homeItems[] = [
+                    '@type' => 'ListItem',
+                    'position' => $index + 1,
+                    'item' => $productNode,
+                ];
+            }
+
+            $homeJsonLd = [
+                '@context' => 'https://schema.org',
+                '@graph' => [
+                    [
+                        '@type' => 'ClothingStore',
+                        '@id' => $homeUrl . '#store',
+                        'name' => 'FS Modas',
+                        'url' => $homeUrl,
+                        'logo' => asset('image/logo-fs-modas.svg'),
+                        'image' => asset('image/banner1.png'),
+                        'description' => 'Loja online de roupas masculinas, femininas e acessórios com entrega para todo o Brasil.',
+                        'currenciesAccepted' => 'BRL',
+                        'paymentAccepted' => 'Pix, Cartão de Crédito, PayPal',
+                    ],
+                    [
+                        '@type' => 'WebSite',
+                        '@id' => $homeUrl . '#website',
+                        'url' => $homeUrl,
+                        'name' => 'FS Modas',
+                        'inLanguage' => $locale,
+                        'publisher' => [
+                            '@id' => $homeUrl . '#store',
+                        ],
+                        'potentialAction' => [
+                            '@type' => 'SearchAction',
+                            'target' => url('/search') . '?q={search_term_string}',
+                            'query-input' => 'required name=search_term_string',
+                        ],
+                    ],
+                    [
+                        '@type' => 'WebPage',
+                        '@id' => $homeUrl . '#webpage',
+                        'url' => $homeUrl,
+                        'name' => 'FS Modas | Roupas Masculinas, Femininas e Moda Online',
+                        'description' => 'Confira roupas femininas, masculinas e lançamentos na FS Modas. Parcelamento, Pix e entrega para todo o Brasil.',
+                        'inLanguage' => $locale,
+                        'isPartOf' => [
+                            '@id' => $homeUrl . '#website',
+                        ],
+                        'about' => [
+                            '@id' => $homeUrl . '#store',
+                        ],
+                        'mainEntity' => [
+                            '@id' => $homeUrl . '#featured-products',
+                        ],
+                    ],
+                    [
+                        '@type' => 'ItemList',
+                        '@id' => $homeUrl . '#featured-products',
+                        'name' => 'Produtos em Destaque',
+                        'numberOfItems' => count($homeItems),
+                        'itemListElement' => $homeItems,
+                    ],
+                ],
+            ];
+        @endphp
+        <script type="application/ld+json">{!! json_encode($homeJsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_PRETTY_PRINT) !!}</script>
     </head>
 
     <body>
-        <header>
-            <nav class="navbar navbar-expand-lg bg-dark d-flex flex-column" data-bs-theme="dark" aria-label="Navegação principal">
-                <div class="container-fluid px-3 px-lg-4">
-                    <a class="navbar-brand ms-2 ms-lg-5 me-2 me-lg-5 d-flex align-items-center py-1" href="{{ url('/') }}" aria-label="FS Modas — Página inicial">
-                        <img src="{{ asset('image/logo-fs-modas.svg') }}" alt="FS Modas" width="184" height="42">
-                    </a>
-                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Alternar navegação">
-                        <span class="navbar-toggler-icon"></span>
-                    </button>
-                    <div class="collapse navbar-collapse justify-content-around search mt-2 mt-lg-0" id="navbarSupportedContent">
-                        <form class="search-form my-2 my-lg-0" action="{{ url('/busca') }}" method="GET" role="search">
-                            <div class="search-box">
-                                <input class="form-control me-2 bg-white text-dark border-0" name="q" type="search" placeholder="Buscar roupas, marcas e categorias..." aria-label="Buscar produtos"/>
-                                <button class="btn btn-dark" type="submit" aria-label="Pesquisar"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
-                            </div>
-                        </form>
-                        <ul class="navbar-nav flex-row justify-content-center align-items-center gap-3 gap-lg-0 ms-lg-5 me-lg-5 mb-2 mb-lg-0">
-                            <li class="nav-item">
-                                <a class="nav-link active" aria-current="page" href="{{ url('/favoritos') }}" aria-label="Meus favoritos"><i class="fa-regular fa-heart" aria-hidden="true"></i></a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="{{ url('/carrinho') }}" aria-label="Carrinho de compras"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i></a>
-                            </li>
-                            <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle" href="{{ url('/minha-conta') }}" role="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Menu da conta">
-                                    <i class="fa-regular fa-user" aria-hidden="true"></i>
-                                </a>
-                                <ul class="dropdown-menu dropdown-menu-end">
-                                    <li>
-                                        <a class="dropdown-item" href="{{ url('/minha-conta') }}">Minha Conta</a>
-                                    </li>
-                                    <li>
-                                        <a class="dropdown-item" href="{{ url('/meus-pedidos') }}">Meus Pedidos</a>
-                                    </li>
-                                    <li>
-                                        <hr class="dropdown-divider">
-                                    </li>
-                                    <li>
-                                        <a class="dropdown-item" href="{{ url('/entrar') }}">Entrar / Cadastrar</a>
-                                    </li>
-                                </ul>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="{{ url('/atendimento') }}" aria-label="Atendimento ao cliente"><i class="fa-solid fa-headset" aria-hidden="true"></i></a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="container-fluid justify-content-center mt-2">
-                    <ul class="nav flex-wrap justify-content-center">
-                        <li class="nav-item">
-                            <a class="nav-link active text-white" aria-current="page" href="{{ url('/lancamentos') }}">Lançamentos</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-white" href="{{ url('/moda-feminina') }}">Moda Feminina</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-white" href="{{ url('/moda-masculina') }}">Moda Masculina</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-white" href="{{ url('/ofertas') }}">Ofertas</a>
-                        </li>
-                    </ul>
-                </div>
-            </nav>
-        </header>
+        @include('site.layouts.header')
 
         <main>
             <section aria-label="Destaques da loja">
@@ -191,13 +136,13 @@
                         </div>
                         <div class="carousel-inner">
                             <div class="carousel-item active">
-                                <img src="{{ asset('image/banner1_safezone.jpg') }}" class="d-block w-100 carousel-image" width="1200" height="400" fetchpriority="high" alt="Nova coleção de roupas FS Modas com peças masculinas e femininas em promoção">
+                                <img src="{{ asset('image/banner1.png') }}" class="d-block w-100 carousel-image" width="3840" height="1436" fetchpriority="high" alt="Nova coleção de roupas FS Modas com peças masculinas e femininas em promoção">
                             </div>
                             <div class="carousel-item">
-                                <img src="{{ asset('image/banner2_final.jpg') }}" class="d-block w-100 carousel-image" width="1200" height="400" loading="lazy" alt="Lançamentos de jaquetas, camisetas e moda casual na FS Modas">
+                                <img src="{{ asset('image/banner2.png') }}" class="d-block w-100 carousel-image" width="3840" height="1436" loading="lazy" alt="Lançamentos de jaquetas, camisetas e moda casual na FS Modas">
                             </div>
                             <div class="carousel-item">
-                                <img src="{{ asset('image/banner3_safezone.jpg') }}" class="d-block w-100 carousel-image" width="1200" height="400" loading="lazy" alt="Ofertas especiais com parcelamento e pagamento via Pix na FS Modas">
+                                <img src="{{ asset('image/banner3.png') }}" class="d-block w-100 carousel-image" width="3840" height="1436" loading="lazy" alt="Ofertas especiais com parcelamento e pagamento via Pix na FS Modas">
                             </div>
                         </div>
                         <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
@@ -318,7 +263,7 @@
                                         <a href="{{ url('/produtos/camiseta-oversized-algodao-premium') }}" class="text-decoration-none text-dark">Camiseta Oversized Algodão Premium</a>
                                     </h3>
                                     <p class="card-text fw-bold fs-5">R$ {{ number_format($produto->preco_base,2,",",".") }}</p>
-                                    <a href="{{ url('/carrinho/adicionar/'.$produto->id) }}" class="btn btn-dark btn-float" aria-label="Adicionar Camiseta Oversized ao carrinho"><i class="fa fa-cart-plus" aria-hidden="true"></i></a>
+                                    <a href="{{ url('/carrinho/adicionar/'.$produto->id) }}" class="btn btn-dark home-cart-btn" aria-label="Adicionar Camiseta Oversized ao carrinho"><i class="fa fa-cart-plus" aria-hidden="true"></i></a>
                                 </div>
                             </article>
                         </div>
@@ -331,101 +276,7 @@
             </section>
         </main>
 
-        <div class="container-xl px-4 mt-5 border-top">
-            <footer class="py-5">
-                <div class="row g-4 justify-content-between">
-                    <div class="col-6 col-sm-4 col-lg-2 mb-3">
-                        <h2 class="h5 mb-3">Institucional</h2>
-                        <ul class="nav flex-column">
-                            <li class="nav-item mb-2">
-                                <a href="{{ url('/') }}" class="nav-link p-0 text-body-secondary">Início</a>
-                            </li>
-                            <li class="nav-item mb-2">
-                                <a href="{{ url('/sobre') }}" class="nav-link p-0 text-body-secondary">Sobre a FS Modas</a>
-                            </li>
-                            <li class="nav-item mb-2">
-                                <a href="{{ url('/politica-de-privacidade') }}" class="nav-link p-0 text-body-secondary">Privacidade</a>
-                            </li>
-                            <li class="nav-item mb-2">
-                                <a href="{{ url('/termos-de-uso') }}" class="nav-link p-0 text-body-secondary">Termos de Uso</a>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="col-6 col-sm-4 col-lg-2 mb-3">
-                        <h2 class="h5 mb-3">Atendimento</h2>
-                        <ul class="nav flex-column">
-                            <li class="nav-item mb-2">
-                                <a href="{{ url('/perguntas-frequentes') }}" class="nav-link p-0 text-body-secondary">Dúvidas Frequentes</a>
-                            </li>
-                            <li class="nav-item mb-2">
-                                <a href="{{ url('/trocas-e-devolucoes') }}" class="nav-link p-0 text-body-secondary">Trocas e Devoluções</a>
-                            </li>
-                            <li class="nav-item mb-2">
-                                <a href="{{ url('/prazos-de-entrega') }}" class="nav-link p-0 text-body-secondary">Frete e Prazos</a>
-                            </li>
-                            <li class="nav-item mb-2">
-                                <a href="{{ url('/contato') }}" class="nav-link p-0 text-body-secondary">Fale Conosco</a>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="col-6 col-sm-4 col-lg-2 mb-3">
-                        <h2 class="h5 mb-3">Categorias</h2>
-                        <ul class="nav flex-column">
-                            <li class="nav-item mb-2">
-                                <a href="{{ url('/lancamentos') }}" class="nav-link p-0 text-body-secondary">Lançamentos</a>
-                            </li>
-                            <li class="nav-item mb-2">
-                                <a href="{{ url('/moda-feminina') }}" class="nav-link p-0 text-body-secondary">Moda Feminina</a>
-                            </li>
-                            <li class="nav-item mb-2">
-                                <a href="{{ url('/moda-masculina') }}" class="nav-link p-0 text-body-secondary">Moda Masculina</a>
-                            </li>
-                            <li class="nav-item mb-2">
-                                <a href="{{ url('/ofertas') }}" class="nav-link p-0 text-body-secondary">Ofertas</a>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="col-12 col-lg-5 mb-3">
-                        <div class="row">
-                            <form action="{{ url('/newsletter') }}" method="POST">
-                                @csrf
-                                <h2 class="h5 mb-2">Assine nossa newsletter</h2>
-                                <p>Receba novidades, lançamentos e promoções exclusivas.</p>
-                                <div class="d-flex flex-column flex-sm-row w-100 gap-2">
-                                    <label for="newsletter1" class="visually-hidden">Seu e-mail</label>
-                                    <input id="newsletter1" name="email" type="email" class="form-control" placeholder="Seu melhor e-mail" required>
-                                    <button class="btn btn-primary" type="submit">Inscrever</button>
-                                </div>
-                            </form>
-                        </div>
-                        <div class="row mt-4">
-                            <p class="payment-title"><small>FORMAS DE PAGAMENTO</small></p>
-                            <div class="method-pay d-flex gap-3">
-                                <i class="fa-brands fa-cc-mastercard" role="img" aria-label="Mastercard" title="Mastercard"></i>
-                                <i class="fa-brands fa-pix" role="img" aria-label="Pix" title="Pix"></i>
-                                <i class="fa-brands fa-cc-visa" role="img" aria-label="Visa" title="Visa"></i>
-                                <i class="fa-brands fa-cc-paypal" role="img" aria-label="PayPal" title="PayPal"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 py-4 my-4 border-top">
-                    <p class="mb-0">&copy; 2026 FS Modas. Todos os direitos reservados.</p>
-                    <ul class="list-unstyled d-flex mb-0">
-                        <li class="ms-3">
-                            <a class="link-body-emphasis social-link" href="https://instagram.com" aria-label="Instagram da FS Modas"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
-                        </li>
-                        <li class="ms-3">
-                            <a class="link-body-emphasis social-link" href="https://facebook.com" aria-label="Facebook da FS Modas"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a>
-                        </li>
-                    </ul>
-                </div>
-            </footer>
-        </div>
+        @include('site.layouts.footer')
 
         <script src="{{ asset('js/bootstrap.bundle.min.js') }}" defer></script>
     </body>
