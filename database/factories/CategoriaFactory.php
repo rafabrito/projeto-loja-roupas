@@ -33,9 +33,8 @@ class CategoriaFactory extends Factory
         $imagens = array_filter($imagens, fn ($file) => preg_match('/\.(jpg|jpeg|png|webp)$/i', $file));
 
         return [
-            'nome_categoria' => $nome,
+            'nome' => $nome,
             'imagem_categoria' =>  $imagens ? fake()->randomElement($imagens) : null,
-            'slug' => Str::slug($nome),
             'ativo' => true,
         ];
     }

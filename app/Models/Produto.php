@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
@@ -14,24 +15,32 @@ class Produto extends Model
     use HasFactory;
 
     protected $fillable = [
-        'categoria_id',
-        'nome_produto',
+        'marca_id',
+        'nome',
         'descricao',
         'preco_base',
-        'genero',
+        // 'genero',
         'ativo',
     ];
 
     /**
-     * Relação categoria e produto (1->N)
+     * Um produto pertence a uma marca (N->N)
      */
-    public function categoria(): BelongsTo
+    public function marca(): BelongsTo
     {
-        return $this->belongsTo(Categoria::class);
+        return $this->belongsTo(Marca::class);
     }
 
     /**
-     * Relação produto e variante do produto (1->N)
+     * categorias associadas a um produto (N->N)
+     */
+    public function categorias(): BelongsToMany
+    {
+        return $this->belongsToMany(Categoria::class, 'produto_categoria');
+    }
+
+    /**
+     * Um produto com muitas variante do produto (1->N)
      */
     public function variantesProduto(): HasMany
     {
@@ -39,10 +48,26 @@ class Produto extends Model
     }
 
     /**
-     * obtem apenas a primeira variante do produto
+     * Obtem apenas a primeira variante do produto
      */
     public function primeiraVariante(): HasOne
     {
         return $this->hasOne(VarianteProduto::class)->oldestOfMany();
+    }
+
+    /**
+     * o produto tem várias imagens
+     */
+    public function imagemProduto(): HasMany
+    {
+        return $this->hasMany(ImagemProduto::class);
+    }
+
+    /**
+     * O produto tem muitos coleções de produto
+     */
+    public function produtoColecao(): HasMany
+    {
+        return $this->hasMany(ProdutoColecao::class);
     }
 }

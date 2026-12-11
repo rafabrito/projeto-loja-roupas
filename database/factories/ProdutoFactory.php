@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Categoria;
+use App\Models\Marca;
 use App\Models\Produto;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
@@ -32,12 +33,11 @@ class ProdutoFactory extends Factory
         $preco = fake()->randomFloat(2, 49.90, 499.90);
 
         return [
-            'categoria_id' => Categoria::factory(),
-            'nome_produto' => $nome,
-            'slug' => Str::slug($nome) . '-' . fake()->unique()->numberBetween(100, 9999),
+            'marca_id' => Marca::factory(),
+            'nome' => $nome,
             'descricao' => fake()->sentence(12),
             'preco_base' => $preco,
-            'genero' => fake()->randomElement($genero),
+            // 'genero' => fake()->randomElement($genero),
             'ativo' => true,
         ];
     }

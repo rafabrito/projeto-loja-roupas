@@ -11,18 +11,18 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('produtos', function (Blueprint $table) {
+        Schema::create('imagem_produtos', function (Blueprint $table) {
             $table->id();
-            $table->string('nome_produto', 50);
-            $table->string('slug', 50);
-            $table->string('descricao', 200);
-            $table->decimal('preco_base',10,2);
-            $table->string('genero', 50);
-            $table->boolean('ativo');
-            $table->timestamp('deleted_at');
+            $table->string('url');
+            $table->string('ordem');
             $table->timestamps();
 
-            $table->foreignId('categoria_id')
+            $table->foreignId('produto_id')
+                ->constrained()
+                ->onUpdate('cascade')
+                ->onDelete('cascade');
+
+            $table->foreignId('variante_produto_id')
                 ->constrained()
                 ->onUpdate('cascade')
                 ->onDelete('cascade');
@@ -34,6 +34,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('produtos');
+        Schema::dropIfExists('imagem_produtos');
     }
 };

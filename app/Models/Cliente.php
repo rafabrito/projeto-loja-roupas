@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Cliente extends User
 {
@@ -27,5 +28,13 @@ class Cliente extends User
         static::addGlobalScope('cliente', function (Builder $query) {
             $query->where('role', 'cliente');
         });
+    }
+
+    /**
+     * O cliente tem muitos endereços
+     */
+    public function enderecos(): HasMany
+    {
+        return $this->hasMany(Endereco::class);
     }
 }

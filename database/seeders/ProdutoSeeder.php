@@ -3,8 +3,14 @@
 namespace Database\Seeders;
 
 use App\Models\Categoria;
+use App\Models\Cor;
+use App\Models\ImagemProduto;
+use App\Models\Marca;
 use App\Models\Produto;
+use App\Models\Tamanho;
 use App\Models\VarianteProduto;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -16,14 +22,29 @@ class ProdutoSeeder extends Seeder
     public function run(): void
     {
         $categorias = Categoria::factory(16)->create();
+        $marcas = Marca::factory(5)->create();
 
-        $categorias->each(function ($categoria) {
-            Produto::factory(8)
-                ->for($categoria)
+        $marcas->each(function ($marca) use ($categorias) {
+            Produto::factory(20)
+                ->for($marca)
                 ->create()
-                ->each(function ($produto){
+                ->each(function ($produto) use ($categorias) {
                     // Combinações únicas de cor e tamanho
-                    $tamanhos = ['P', 'M', 'G', 'GG'];
+                    $tamanhos = [
+                        ['nome' => 'PP', 'sistema' => 'BRASIL'],
+                        ['nome' => 'P', 'sistema' => 'BRASIL'], 
+                        ['nome' => 'M', 'sistema' => 'BRASIL'], 
+                        ['nome' => 'G', 'sistema' => 'BRASIL'], 
+                        ['nome' => 'GG', 'sistema' => 'BRASIL'], 
+                        ['nome' => 'XGG', 'sistema' => 'BRASIL'],
+                        ['nome' => 'XS', 'sistema' => 'EUA'], 
+                        ['nome' => 'S', 'sistema' => 'EUA'], 
+                        ['nome' => 'M', 'sistema' => 'EUA'],
+                        ['nome' => 'L', 'sistema' => 'EUA'],
+                        ['nome' => 'XL', 'sistema' => 'EUA'], 
+                        ['nome' =>'XXL', 'sistema' => 'EUA'],
+                    ];
+                    
                     $cores = [
                         ['nome' => 'Preto', 'hex' => '#000000'],
                         ['nome' => 'Branco', 'hex' => '#FFFFFF'],
@@ -31,19 +52,51 @@ class ProdutoSeeder extends Seeder
                     ];
 
                     foreach($cores as $cor) {
+                        $cor_info = Cor::factory()->create([
+                            'nome' => $cor['nome'],
+                            'codigo_hex' => $cor['hex'],
+                        ]);
+                        
+                        $ordem = 1;
                         foreach($tamanhos as $tamanho) {
-                            VarianteProduto::factory()->create([
-                                'produto_id' => $produto->id,
-                                'tamanho' => $tamanho,
-                                'nome_cor' => $cor['nome'],
-                                'hex_cor' => $cor['hex'],
-                                'preco' => $produto->base_price, // usará o preco_base
-                                'stock' => fake()->numberBetween(0, 60),
+                            $tamanho_info = Tamanho::factory()->create([
+                                'nome' => $tamanho['nome'],
+                                'sistema' => $tamanho['sistema'],
                             ]);
+
+                            $variacao = VarianteProduto::factory()->create([
+                                'produto_id' => $produto->id,
+                                'cor_id' => $cor_info->id,
+                                'tamanho_id' => $tamanho_info->id,
+                                'sku' => strtoupper(Str::random(3)) . '-' . $tamanho_info->nome . '-' . fake()->unique()->numerify('#####'),
+                                'preco' => $produto->preco_base, // usará o preco_base
+                                'peso' => fake()->randomFloat(2, 1.5, 5.9),
+                                'ativo' => true,
+                            ]);
+
+                            // Lista imagens dentro de storage/app/public/produtos
+                            $imagens = Storage::disk('public')->files('produtos');
+
+                            // Filtra apenas extensões válidas (opcional, evita .gitignore ou arquivos ocultos)
+                            $imagens = array_filter($imagens, fn ($file) => preg_match('/\.(jpg|jpeg|png|webp)$/i', $file));
+
+                            ImagemProduto::factory()->create([
+                                'produto_id' => $produto->id,
+                                'variante_produto_id' => $variacao->id,
+                                'url' => $imagens ? fake()->randomElement($imagens) : null,
+                                'ordem' => $ordem,
+                            ]);
+
+                            $ordem += 1;
                         }
                     }
+
+                    // associa de 1 a 3 categorias aleatórias
+                    $produto->categorias()->attach(
+                        $categorias->random(rand(1, 3))->pluck('id')->toArray()
+                    );
                 });
-        });
+            });
     }
         
 }

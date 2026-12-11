@@ -2,7 +2,9 @@
 
 namespace Database\Factories;
 
+use App\Models\Cor;
 use App\Models\Produto;
+use App\Models\Tamanho;
 use App\Models\VarianteProduto;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -43,13 +45,12 @@ class VarianteProdutoFactory extends Factory
 
         return [
             'produto_id' => Produto::factory(),
+            'cor_id' => Cor::factory(),
+            'tamanho_id' => Tamanho::factory(),
             'sku' => strtoupper(Str::random(3)) . '-' . $tamanho . '-' . fake()->unique()->numerify('#####'),
-            'tamanho' => $tamanho,
-            'nome_cor' => $cor['nome'],
-            'hex_cor' => $cor['hex'],
-            'imagem' =>  $imagens ? fake()->randomElement($imagens) : null,
             'preco' => null, // usará o preco_base
-            'stock' => fake()->numberBetween(0, 60),
+            'peso' => fake()->randomFloat(2, 1.5, 5.9),
+            'ativo' => true,
         ];
     }
 

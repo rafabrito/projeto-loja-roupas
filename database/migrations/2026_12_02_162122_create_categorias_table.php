@@ -13,11 +13,17 @@ return new class extends Migration
     {
         Schema::create('categorias', function (Blueprint $table) {
             $table->id();
-            $table->string('nome_categoria', 50);
+            $table->string('nome', 50);
             $table->string('imagem_categoria', 200);
-            $table->string('slug', 50);
+            $table->string('descrição', 200)->nullable();
             $table->boolean('ativo');
             $table->timestamps();
+
+            $table->foreignId('categoria_pai_id')
+                ->nullable()
+                ->constrained('categorias')
+                ->onUpdate('cascade')
+                ->onDelete('cascade');
         });
     }
 
