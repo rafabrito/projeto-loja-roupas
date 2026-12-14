@@ -1,4 +1,4 @@
-        <div class="container-xl px-4 mt-5 border-top">
+        <div class="container-xl px-4 mt-5 border-top bg-white">
             <footer class="py-5">
                 <div class="row g-4 justify-content-between">
                     <div class="col-6 col-sm-4 col-lg-2 mb-3">

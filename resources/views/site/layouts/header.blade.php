@@ -8,9 +8,9 @@
                         <span class="navbar-toggler-icon"></span>
                     </button>
                     <div class="collapse navbar-collapse justify-content-around search mt-2 mt-lg-0" id="navbarSupportedContent">
-                        <form class="search-form my-2 my-lg-0" action="{{ url('/search') }}" method="GET" role="search">
+                        <form class="search-form my-2 my-lg-0" action="{{ url('/busca') }}" method="GET" role="search">
                             <div class="search-box">
-                                <input class="form-control me-2 bg-white text-dark border-0" name="q" type="search" placeholder="Buscar roupas, marcas e categorias..." aria-label="Buscar produtos"/>
+                                <input class="form-control me-2 bg-white text-dark border-0" name="q" type="search" placeholder="Buscar roupas, marcas e categorias..." aria-label="Buscar produtos" autocomplete="off"/>
                                 <button class="btn btn-dark" type="submit" aria-label="Pesquisar"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
                             </div>
                         </form>

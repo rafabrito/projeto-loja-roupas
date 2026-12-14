@@ -25,7 +25,7 @@ class ProdutoSeeder extends Seeder
         $marcas = Marca::factory(5)->create();
 
         $marcas->each(function ($marca) use ($categorias) {
-            Produto::factory(20)
+            Produto::factory(5)
                 ->for($marca)
                 ->create()
                 ->each(function ($produto) use ($categorias) {
@@ -36,13 +36,13 @@ class ProdutoSeeder extends Seeder
                         ['nome' => 'M', 'sistema' => 'BRASIL'], 
                         ['nome' => 'G', 'sistema' => 'BRASIL'], 
                         ['nome' => 'GG', 'sistema' => 'BRASIL'], 
-                        ['nome' => 'XGG', 'sistema' => 'BRASIL'],
-                        ['nome' => 'XS', 'sistema' => 'EUA'], 
-                        ['nome' => 'S', 'sistema' => 'EUA'], 
-                        ['nome' => 'M', 'sistema' => 'EUA'],
-                        ['nome' => 'L', 'sistema' => 'EUA'],
-                        ['nome' => 'XL', 'sistema' => 'EUA'], 
-                        ['nome' =>'XXL', 'sistema' => 'EUA'],
+                        // ['nome' => 'XGG', 'sistema' => 'BRASIL'],
+                        // ['nome' => 'XS', 'sistema' => 'EUA'], 
+                        // ['nome' => 'S', 'sistema' => 'EUA'], 
+                        // ['nome' => 'M', 'sistema' => 'EUA'],
+                        // ['nome' => 'L', 'sistema' => 'EUA'],
+                        // ['nome' => 'XL', 'sistema' => 'EUA'], 
+                        // ['nome' =>'XXL', 'sistema' => 'EUA'],
                     ];
                     
                     $cores = [
@@ -83,7 +83,7 @@ class ProdutoSeeder extends Seeder
                             ImagemProduto::factory()->create([
                                 'produto_id' => $produto->id,
                                 'variante_produto_id' => $variacao->id,
-                                'url' => $imagens ? fake()->randomElement($imagens) : null,
+                                'url_imagem' => $imagens ? fake()->randomElement($imagens) : null,
                                 'ordem' => $ordem,
                             ]);
 

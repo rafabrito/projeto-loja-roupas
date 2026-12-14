@@ -13,6 +13,7 @@ class Tamanho extends Model
     protected $fillable = [
         'nome',
         'sistema',
+        'disponivel',
     ];
     
     /**

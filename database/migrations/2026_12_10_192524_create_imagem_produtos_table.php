@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('imagem_produtos', function (Blueprint $table) {
             $table->id();
-            $table->string('url');
+            $table->string('url_imagem');
             $table->string('ordem');
             $table->timestamps();
 

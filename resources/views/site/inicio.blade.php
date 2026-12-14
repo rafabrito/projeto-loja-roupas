@@ -122,13 +122,13 @@
         <script type="application/ld+json">{!! json_encode($homeJsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_PRETTY_PRINT) !!}</script>
     </head>
 
-    <body>
+    <body class="bg-light">
         @include('site.layouts.header')
 
-        <main>
+        <main class="">
             <section aria-label="Destaques da loja">
                 <div class="container-fluid">
-                    <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
+                    <div id="carouselBanner" class="carousel slide" data-bs-ride="carousel">
                         <div class="carousel-indicators">
                             <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Banner 1"></button>
                             <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Banner 2"></button>
@@ -161,7 +161,7 @@
 
             <section class="container-xl mt-4 mb-4" aria-labelledby="titulo-categorias">
                 <h2 id="titulo-categorias" class="h5 fw-bold mb-3">Navegue por Categorias</h2>
-                <div id="carouselExample" class="carousel slide px-4 px-md-5">
+                <div id="carouselCategory" class="carousel slide px-4 px-md-5">
                     <div class="carousel-inner" id="option_carousel">
                         @foreach($categorias as $index => $grupo_categoria)
                             <div class="carousel-item @if($index == 0) active @endif">
@@ -196,7 +196,34 @@
             <section class="container-xl mt-4 mb-4" aria-labelledby="titulo-colecoes">
                 <h2 id="titulo-colecoes" class="h5 fw-bold mb-3">Coleções em Destaque</h2>
                 <div class="row g-3">
-                    <div class="col-12 col-lg-6">
+                    @foreach ($tiposColecao as $tipoColecao)
+                        <div class="col-12 col-lg-6">
+                            <div class="card h-100 p-3 shadow-sm border">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <span class="fw-semibold text-uppercase small text-body-secondary">{{ $tipoColecao->nome }}</span>
+                                    <a href="{{ url('/colecoes') }}" class="small text-decoration-none">Ver mais &rsaquo;</a>
+                                </div>
+                                <div class="row g-3">
+                                    @foreach($tipoColecao->colecoes as $colecao)
+                                        @foreach($colecao->produtos as $produto)
+                                            <article class="col-6">
+                                                @php
+                                                    $imagem = $produto->imagemProduto->first();
+                                                @endphp
+                                                <a href="{{ url('/colecoes/outono-inverno') }}" class="text-decoration-none text-dark d-block">
+                                                    <img src="{{ asset('storage/'. $imagem->url_imagem) }}" class="rounded-2 collection-thumb" width="240" height="145" loading="lazy" alt="{{ $colecao->nome }}">
+                                                    <h3 class="h6 fw-semibold mt-2 mb-1">{{ $produto->nome }}</h3>
+                                                    <p class="small text-body-secondary mb-0">{{ $colecao->descricao }}</p>
+                                                </a>
+                                            </article>
+                                        @endforeach
+                                    @endforeach
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                    <!-- <div class="col-12 col-lg-6">
+                       
                         <div class="card h-100 p-3 shadow-sm border">
                             <div class="d-flex justify-content-between align-items-center mb-3">
                                 <span class="fw-semibold text-uppercase small text-body-secondary">Tendências da Estação</span>
@@ -205,14 +232,14 @@
                             <div class="row g-3">
                                 <article class="col-6">
                                     <a href="{{ url('/colecoes/outono-inverno') }}" class="text-decoration-none text-dark d-block">
-                                        <img src="{{ asset('storage/tendencia_selecao/tendencia1.jpg') }}" class="rounded-2 collection-thumb" width="240" height="145" loading="lazy" alt="Look completo da Coleção Outono Inverno 2026 FS Modas">
+                                        <img src="{{ asset('storage/produtos/produto4.jpg') }}" class="rounded-2 collection-thumb" width="240" height="145" loading="lazy" alt="Look completo da Coleção Outono Inverno 2026 FS Modas">
                                         <h3 class="h6 fw-semibold mt-2 mb-1">Coleção Outono/Inverno</h3>
                                         <p class="small text-body-secondary mb-0">Jaquetas e tricôs confortáveis.</p>
                                     </a>
                                 </article>
                                 <article class="col-6">
                                     <a href="{{ url('/colecoes/basicos-essenciais') }}" class="text-decoration-none text-dark d-block">
-                                        <img src="{{ asset('storage/tendencia_selecao/tendencia2.jpg') }}" class="rounded-2 collection-thumb" width="240" height="145" loading="lazy" alt="Camisetas e peças básicas em algodão FS Modas">
+                                        <img src="{{ asset('storage/produtos/produto5.jpg') }}" class="rounded-2 collection-thumb" width="240" height="145" loading="lazy" alt="Camisetas e peças básicas em algodão FS Modas">
                                         <h3 class="h6 fw-semibold mt-2 mb-1">Básicos Essenciais</h3>
                                         <p class="small text-body-secondary mb-0">Camisetas 100% algodão para o dia a dia.</p>
                                     </a>
@@ -230,21 +257,21 @@
                             <div class="row g-3">
                                 <article class="col-6">
                                     <a href="{{ url('/colecoes/streetwear') }}" class="text-decoration-none text-dark d-block">
-                                        <img src="{{ asset('storage/tendencia_selecao/selecao_especial1.jpg') }}" class="rounded-2 collection-thumb" width="240" height="145" loading="lazy" alt="Peças urbanas da Coleção Streetwear FS Modas">
+                                        <img src="{{ asset('storage/produtos/produto6.jpg') }}" class="rounded-2 collection-thumb" width="240" height="145" loading="lazy" alt="Peças urbanas da Coleção Streetwear FS Modas">
                                         <h3 class="h6 fw-semibold mt-2 mb-1">Tendências Streetwear</h3>
                                         <p class="small text-body-secondary mb-0">Modelagens oversized e estilo urbano.</p>
                                     </a>
                                 </article>
                                 <article class="col-6">
                                     <a href="{{ url('/colecoes/alfaiataria') }}" class="text-decoration-none text-dark d-block">
-                                        <img src="{{ asset('storage/tendencia_selecao/selecao_especial2.jpg') }}" class="rounded-2 collection-thumb" width="240" height="145" loading="lazy" alt="Calças e blazers da linha Alfaiataria e Elegância FS Modas">
+                                        <img src="{{ asset('storage/produtos/produto7.jpg') }}" class="rounded-2 collection-thumb" width="240" height="145" loading="lazy" alt="Calças e blazers da linha Alfaiataria e Elegância FS Modas">
                                         <h3 class="h6 fw-semibold mt-2 mb-1">Alfaiataria &amp; Elegância</h3>
                                         <p class="small text-body-secondary mb-0">Cortes sofisticados para trabalho e eventos.</p>
                                     </a>
                                 </article>
                             </div>
                         </div>
-                    </div>
+                    </div> -->
                 </div>
             </section>
 
@@ -252,15 +279,14 @@
                 <h2 id="titulo-produtos" class="h4 fw-bold text-center mb-3">Produtos em Destaque</h2>
                 <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5 g-3 m-auto" id="clothes">
                     @foreach($produtos as $produto)
-                    
                         <div class="col d-flex align-items-center flex-column p-1">
                             <article class="card">
-                                <a href="{{ url('/produtos/camiseta-oversized-algodao-premium') }}">
-                                    <img src="{{ asset('storage/' . $produto['primeiraVariante']->imagem) }}" class="card-img-top" width="216" height="250" loading="lazy" alt="Camiseta Oversized Algodão Premium cor preta">
+                                <a href="{{ route('produto.show', ['id' => $produto->id]) }}">
+                                    <img src="{{ asset('storage/' . $produto['primeiraVariante']['imagemProduto'][0]->url_imagem) }}" class="card-img-top" width="216" height="250" loading="lazy" alt="Camiseta Oversized Algodão Premium cor preta">
                                 </a>
                                 <div class="card-body">
                                     <h3 class="card-title fs-6 fw-normal text-truncate mb-1">
-                                        <a href="{{ url('/produtos/camiseta-oversized-algodao-premium') }}" class="text-decoration-none text-dark">Camiseta Oversized Algodão Premium</a>
+                                        <a href="{{ url('/produtos/camiseta-oversized-algodao-premium') }}" class="text-decoration-none text-dark">{{ $produto->nome }}</a>
                                     </h3>
                                     <p class="card-text fw-bold fs-5">R$ {{ number_format($produto->preco_base,2,",",".") }}</p>
                                     <a href="{{ url('/carrinho/adicionar/'.$produto->id) }}" class="btn btn-dark home-cart-btn" aria-label="Adicionar Camiseta Oversized ao carrinho"><i class="fa fa-cart-plus" aria-hidden="true"></i></a>

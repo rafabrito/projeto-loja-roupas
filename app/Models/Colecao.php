@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Colecao extends Model
@@ -16,6 +17,7 @@ class Colecao extends Model
     protected $fillable = [
         'tipo_colecao_id',
         'nome',
+        'descricao',
         'data_inicio',
         'data_fim',
         'ativo',
@@ -32,8 +34,20 @@ class Colecao extends Model
     /**
      * A coleção tem muitos coleções de produto
      */
-    public function produtoColecao(): HasMany
+    public function produtos(): BelongsToMany
     {
-        return $this->hasMany(ProdutoColecao::class);
+        return $this->belongsToMany(
+            Produto::class,
+            'produto_colecoes',
+            'produto_id',
+            'colecao_id',
+        );
+        
+        // ->withPivot([
+        //     'id_produto_colecao',
+        //     'data_adicao',
+        //     'ordem_exibicao',
+        //     'destaque',
+        // ]);
     }
 }

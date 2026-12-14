@@ -1,0 +1,328 @@
+/* ==========================================================================
+   Página de Detalhes do Produto - FS Modas
+   Inspirada em fluxos de moda (Shein) e marketplace (Mercado Livre)
+   ========================================================================== */
+
+.product-breadcrumb {
+    font-size: 0.82rem;
+}
+
+.product-breadcrumb a {
+    color: #6c757d;
+    text-decoration: none;
+}
+
+.product-breadcrumb a:hover {
+    color: #212529;
+    text-decoration: underline;
+}
+
+/* Galeria de imagens (estilo Shein + Mercado Livre) */
+.product-gallery-wrapper {
+    position: sticky;
+    top: 1rem;
+}
+
+.product-thumbs {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+@media (min-width: 768px) {
+    .product-thumbs {
+        flex-direction: column;
+        max-height: 520px;
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding-right: 2px;
+    }
+}
+
+.product-thumb-btn {
+    width: 64px;
+    height: 80px;
+    flex: 0 0 auto;
+    padding: 2px;
+    border: 2px solid #dee2e6;
+    border-radius: 0.375rem;
+    background-color: #ffffff;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.product-thumb-btn:hover {
+    border-color: #6c757d;
+}
+
+.product-thumb-btn.active {
+    border-color: #212529;
+}
+
+.product-thumb-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0.25rem;
+}
+
+.product-main-image-box {
+    position: relative;
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-main-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+}
+
+.product-main-image-box:hover .product-main-image {
+    transform: scale(1.04);
+}
+
+.product-gallery-badge {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 2;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.25rem 0.55rem;
+    border-radius: 0.25rem;
+}
+
+.product-gallery-actions {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.product-circle-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    background-color: rgba(255, 255, 255, 0.94);
+    color: #212529;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.product-circle-btn:hover,
+.product-circle-btn.active {
+    background-color: #212529;
+    color: #ffffff;
+}
+
+/* Informações centrais do produto */
+.product-condition-meta {
+    font-size: 0.78rem;
+    color: #6c757d;
+}
+
+.product-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #212529;
+}
+
+.product-rating-stars {
+    color: #f59e0b;
+    font-size: 0.85rem;
+}
+
+.product-price-old {
+    font-size: 0.92rem;
+    color: #868e96;
+    text-decoration: line-through;
+}
+
+.product-price-current {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #212529;
+    line-height: 1.1;
+}
+
+.product-discount-badge {
+    background-color: #e6f7ee;
+    color: #00a650;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 0.2rem 0.5rem;
+    border-radius: 0.25rem;
+}
+
+.product-pix-price {
+    color: #00a650;
+    font-weight: 600;
+    font-size: 0.92rem;
+}
+
+/* Seletores de Cor e Tamanho */
+.color-option-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.65rem 0.3rem 0.35rem;
+    border: 1.5px solid #dee2e6;
+    border-radius: 999px;
+    background-color: #ffffff;
+    font-size: 0.82rem;
+    color: #212529;
+    cursor: pointer;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.color-option-btn:hover {
+    border-color: #6c757d;
+}
+
+.color-option-btn.active {
+    border-color: #212529;
+    box-shadow: 0 0 0 1px #212529;
+    font-weight: 600;
+}
+
+.color-swatch-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    display: inline-block;
+}
+
+.size-option-btn {
+    min-width: 48px;
+    height: 38px;
+    padding: 0 0.75rem;
+    border: 1.5px solid #dee2e6;
+    border-radius: 0.375rem;
+    background-color: #ffffff;
+    color: #212529;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.size-option-btn:hover:not(:disabled) {
+    border-color: #212529;
+}
+
+.size-option-btn.active {
+    background-color: #212529;
+    border-color: #212529;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.size-option-btn:disabled {
+    opacity: 0.45;
+    text-decoration: line-through;
+    cursor: not-allowed;
+}
+
+/* Card lateral de compra (estilo Mercado Livre) */
+.buy-box-card {
+    position: sticky;
+    top: 1rem;
+    border: 1px solid #dee2e6;
+    border-radius: 0.5rem;
+    background-color: #ffffff;
+}
+
+.shipping-highlight {
+    color: #00a650;
+    font-weight: 600;
+}
+
+.qty-selector {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #ced4da;
+    border-radius: 0.375rem;
+    overflow: hidden;
+}
+
+.qty-selector button {
+    width: 34px;
+    height: 34px;
+    border: none;
+    background-color: #f8f9fa;
+    color: #212529;
+    font-weight: 600;
+}
+
+.qty-selector button:hover {
+    background-color: #e9ecef;
+}
+
+.qty-selector input {
+    width: 46px;
+    height: 34px;
+    border: none;
+    border-left: 1px solid #ced4da;
+    border-right: 1px solid #ced4da;
+    text-align: center;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.qty-selector input:focus {
+    outline: none;
+}
+
+/* Barra de feedback de caimento (estilo Shein) */
+.fit-meter-bar {
+    height: 8px;
+    background-color: #e9ecef;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.fit-meter-fill {
+    height: 100%;
+    background-color: #212529;
+    border-radius: 999px;
+}
+
+/* Tabela de especificações e avaliações */
+.spec-table th {
+    width: 38%;
+    background-color: #f8f9fa;
+    font-weight: 600;
+    color: #495057;
+}
+
+.review-card {
+    border-bottom: 1px solid #e9ecef;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+}
+
+.review-card:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}

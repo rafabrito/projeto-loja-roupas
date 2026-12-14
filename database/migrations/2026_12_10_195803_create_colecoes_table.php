@@ -13,7 +13,8 @@ return new class extends Migration
     {
         Schema::create('colecoes', function (Blueprint $table) {
             $table->id();
-            $table->string('nome', '100');
+            $table->string('nome', 100);
+            $table->string('descricao', 255);
             $table->date('data_inicio');
             $table->date('data_fim');
             $table->boolean('ativo');

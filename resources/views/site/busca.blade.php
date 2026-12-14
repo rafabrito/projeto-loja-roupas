@@ -103,7 +103,7 @@
                         ],
                         'potentialAction' => [
                             '@type' => 'SearchAction',
-                            'target' => url('/search') . '?q={search_term_string}',
+                            'target' => url('/busca') . '?q={search_term_string}',
                             'query-input' => 'required name=search_term_string',
                         ],
                     ],
@@ -158,10 +158,10 @@
         <script type="application/ld+json">{!! json_encode($searchJsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_PRETTY_PRINT) !!}</script>
     </head>
 
-    <body>
+    <body class="bg-light">
         @include('site.layouts.header')
 
-        <main class="search-page py-4">
+        <main class="py-4">
             <div class="container-xl px-3 px-lg-4">
                 {{-- Breadcrumb --}}
                 <nav aria-label="Breadcrumb" class="mb-2">
@@ -192,10 +192,10 @@
                         <div class="filter-card p-3">
                             <div class="d-flex justify-content-between align-items-center mb-3">
                                 <span class="fw-bold">Filtros</span>
-                                <a href="{{ url('/search?q=' . urlencode($termoPesquisa)) }}" class="small text-decoration-none">Limpar tudo</a>
+                                <a href="{{ url('/busca?q=' . urlencode($termoPesquisa)) }}" class="small text-decoration-none">Limpar tudo</a>
                             </div>
 
-                            <form action="{{ url('/search') }}" method="GET">
+                            <form action="{{ url('/busca') }}" method="GET">
                                 <input type="hidden" name="q" value="{{ $termoPesquisa }}">
 
                                 {{-- Categorias --}}
@@ -352,7 +352,7 @@
                                 Frete grátis
                                 <a href="#" class="text-dark text-decoration-none" aria-label="Remover filtro Frete grátis">&times;</a>
                             </span>
-                            <a href="{{ url('/search?q=' . urlencode($termoPesquisa)) }}" class="small text-decoration-none ms-1">Limpar filtros</a>
+                            <a href="{{ url('/busca?q=' . urlencode($termoPesquisa)) }}" class="small text-decoration-none ms-1">Limpar filtros</a>
                         </div>
 
                         {{-- Grade de produtos --}}
@@ -445,7 +445,7 @@
                 <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
             </div>
             <div class="offcanvas-body">
-                <form action="{{ url('/search') }}" method="GET">
+                <form action="{{ url('/busca') }}" method="GET">
                     <input type="hidden" name="q" value="{{ $termoPesquisa }}">
 
                     <div class="mb-3">

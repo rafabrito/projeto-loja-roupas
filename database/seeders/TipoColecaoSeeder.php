@@ -17,18 +17,20 @@ class TipoColecaoSeeder extends Seeder
      */
     public function run(): void
     {
-        $tipo_colecao = ['Tendência da Estação', 'Seleção Especial', 'Lançamentos'];
-        $colecao = ['Tendência Verão 2027', 'Seleção Especial FS', 'Novidades de Dezembro'];
+        $tipo_colecoes = ['Tendência da Estação', 'Seleção Especial'];
+        $colecoes = ['Tendência Verão 2027', 'Seleção Especial FS'];
+        $descricao = ['Luxury In The Sun Midi Dress Pink | Hello Molly US', 'Neutral Waist Detail Wide Trousers – Mint Velvet', 'Rive | Elegant Lapel Blazer for Women – Ellison New York', 'Vestido Floral'];
         $destaque = [true, false];
 
-        foreach($tipo_colecao as $key => $tipo) {
-            $tipo_colecao = TipoColecao::factory()->create([
-                'nome' => $tipo,
+        foreach($tipo_colecoes as $index =>  $tipo_colecao) {
+            $tipo = TipoColecao::factory()->create([
+                'nome' => $tipo_colecao,
             ]);
 
             Colecao::factory()->create([
-                'tipo_colecao_id' => $tipo_colecao->id,
-                'nome' => $colecao[$key],
+                'tipo_colecao_id' => $tipo->id,
+                'nome' => $colecoes[$index],
+                'descricao' => fake()->unique()->randomElement($descricao),
                 'data_inicio' => Carbon::now(),
                 'data_fim' => Carbon::createFromDate(2027, 01, 11, 'America/Bahia'),
                 'ativo' => true,

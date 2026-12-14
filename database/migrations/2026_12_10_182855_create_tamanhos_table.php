@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('nome', 4);
             $table->string('sistema');
+            $table->enum('disponivel', ['active', 'desabled'])->default('active');
             $table->timestamps();
         });
     }

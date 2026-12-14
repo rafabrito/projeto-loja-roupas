@@ -5,6 +5,10 @@
     padding: 0;
 }
 
+.background-page {
+    background-color: #f7f7f8;
+}
+
 .navbar-brand {
     font-size: 32px;
 }
@@ -35,6 +39,10 @@
     width: 100%;
 }
 
+.search-box .form-control:focus {
+    box-shadow: none;
+}
+
 @media screen and (min-width: 992px) {
     /* .search::after {
         content: "";
@@ -54,12 +62,12 @@
 }
 
 /* Banner principal responsivo (proporção exata 3840x1436, sem cortes) */
-#carouselExampleIndicators .carousel-inner {
+#carouselBanner .carousel-inner {
     width: 100%;
     aspect-ratio: 3840 / 1436;
 }
 
-#carouselExampleIndicators .carousel-item {
+#carouselBanner .carousel-item {
     height: 100%;
 }
 
@@ -71,7 +79,7 @@
 }
 
 /* Carrossel de categorias responsivo (8 itens por slide no desktop, 4x2 no mobile/tablet) */
-#carouselExample .carousel-inner {
+#carouselCategory .carousel-inner {
     top: 0;
 }
 
@@ -152,11 +160,11 @@
     }
 }
 
-#carouselExample .carousel-control-prev {
+#carouselCategory .carousel-control-prev {
     left: 0;
 }
 
-#carouselExample .carousel-control-next {
+#carouselCategory .carousel-control-next {
     right: 0;
 }
 
@@ -207,6 +215,7 @@
 
 /* Cards de produtos responsivos */
 #clothes .card {
+    background-color:#f7f7f8;
     position: relative;
     width: 100%;
     max-width: 13.5rem;
@@ -272,10 +281,6 @@
 }
 
 /* Página de resultados de pesquisa */
-.search-page {
-    background-color: #f7f7f8;
-}
-
 .filter-card {
     background-color: #ffffff;
     border: 1px solid #e9ecef;
