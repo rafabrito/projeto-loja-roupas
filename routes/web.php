@@ -1,12 +1,18 @@
 <?php
 
-use App\Http\Controllers\SiteController;
+use App\Http\Controllers\ProdutoController;
+use App\Http\Controllers\CarrinhoController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', [SiteController::class, 'index']);
-Route::get('/produtos/{id}', [SiteController::class, 'show'])->name('produto.show');
-Route::get('/busca', [SiteController::class, 'busca']);
+// Rotas loja de produtos
+Route::get('/', [ProdutoController::class, 'index'])->name('produto.index');
+Route::get('/home', [ProdutoController::class, 'home'])->name('produto.home');
+Route::get('/produtos/{id}', [ProdutoController::class, 'show'])->name('produto.show');
 
-// Route::get('/', function () {
-//     return view('site.home');
-// });
+Route::get('/carrinho', [CarrinhoController::class, 'index'])->name('carrinho.index');
+
+Route::get('/busca', [ProdutoController::class, 'busca']);
+
+Route::get('/login', function() {
+    return view('site.pages.login');
+});

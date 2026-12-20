@@ -3,20 +3,6 @@
    Inspirada em fluxos de moda (Shein) e marketplace (Mercado Livre)
    ========================================================================== */
 
-.product-breadcrumb {
-    font-size: 0.82rem;
-}
-
-.product-breadcrumb a {
-    color: #6c757d;
-    text-decoration: none;
-}
-
-.product-breadcrumb a:hover {
-    color: #212529;
-    text-decoration: underline;
-}
-
 /* Galeria de imagens (estilo Shein + Mercado Livre) */
 .product-gallery-wrapper {
     position: sticky;

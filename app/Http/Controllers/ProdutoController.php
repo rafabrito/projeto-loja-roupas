@@ -7,13 +7,31 @@ use App\Models\Categoria;
 use App\Models\Produto;
 use App\Models\ProdutoColecao;
 use App\Models\TipoColecao;
+use App\Models\VarianteProduto;
 
 class ProdutoController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index() {
+    public function index()
+    {
+        return view('site.pages.inicio', $this->getHomeViewData());
+    }
+
+    /**
+     * Display the responsive home view with mobile bottom navigation.
+     */
+    public function home()
+    {
+        return view('site.pages.home', $this->getHomeViewData());
+    }
+
+    /**
+     * Load shared data for the store home views.
+     */
+    private function getHomeViewData(): array
+    {
         // obtém as categorias ordenadas de 8 em 8 na coleção para o carrossel
         $categorias = Categoria::orderBy('id')->get()->chunk(8);
 
@@ -63,7 +81,12 @@ class ProdutoController extends Controller
 
         // obtem os produtos
         $produtos = Produto::with(['primeiraVariante.imagemProduto'])->limit(10)->get();
-        return view('site.inicio', ['categorias' => $categorias, 'tiposColecao' => $tiposColecao, 'produtos' => $produtos ]);
+
+        return [
+            'categorias' => $categorias,
+            'tiposColecao' => $tiposColecao,
+            'produtos' => $produtos,
+        ];
     }
 
     /**
@@ -86,18 +109,18 @@ class ProdutoController extends Controller
      * Display the specified resource.
      */
     public function show(string $id)
-    {
+    {   
         $produto = Produto::query()
             ->where('ativo', true)
             ->with([
                 'marca:id,nome',
                 'categorias:id,nome',
-                'imagemProduto' => fn ($query) => $query->orderBy('ordem'),
+                // 'imagemProduto' => fn ($query) => $query->orderBy('ordem'),
                 'variantesProduto' => function ($query) {
                     $query->where('ativo', true)
                         ->with([
                             'cor:id,nome,codigo_hex',
-                            'tamanho:id,nome,sistema',
+                            'tamanho:id,nome,sistema,disponivel',
                             'imagemProduto' => fn ($q) => $q->orderBy('ordem'),
                             // 'estoques' => function ($q) {
                             //     $q->whereHas('deposito', fn ($d) => $d->where('ativo', true));
@@ -115,11 +138,37 @@ class ProdutoController extends Controller
             // ->withAvg('avaliacoes', 'nota')
             // ->withCount('avaliacoes')
             ->findOrFail($id);
+
+        $primeiraCorId = VarianteProduto::query()
+            ->where('produto_id', $id)
+            ->where('ativo', true)
+            ->orderBy('id')
+            ->value('cor_id');
+
+        $variantesDaCor = VarianteProduto::query()
+            ->where('produto_id', $id)
+            ->where('cor_id', $primeiraCorId)
+            ->where('ativo', true)
+            ->with([
+                'tamanho:id,nome,sistema,disponivel',
+                'imagemProduto' => fn ($q) => $q->orderBy('ordem'),
+            ])
+            ->get();
         
         $imagensProduto = [];
-        if (isset($produto) && $produto->imagemProduto && $produto->imagemProduto->isNotEmpty()) {
-            foreach ($produto->imagemProduto as $img) {
-                $imagensProduto[] = asset('storage/' . $img->url_imagem);
+        $tamanhosProduto = [];
+       
+        if (isset($variantesDaCor)) {
+            foreach ($variantesDaCor as $variante) {
+                if($variante->imagemProduto && $variante->imagemProduto->isNotEmpty()) {
+                    foreach($variante->imagemProduto as $img) {
+                        $imagensProduto[] = asset('storage/' . $img->url_imagem);
+                    }
+                }
+
+                // if($variante->tamanho) {
+                //     $tamanhosProduto[] =  ['nome' => $variante->tamanho->nome, 'disponivel' => $variante->tamanho->disponivel?->value];
+                // }
             }
         }
 
@@ -127,18 +176,20 @@ class ProdutoController extends Controller
         $coresDisponiveis = $produto->variantesProduto
             ->pluck('cor')
             ->filter()
-            ->unique('id')
+            ->unique('nome')
             ->values();
 
         $tamanhosDisponiveis = $produto->variantesProduto
             ->pluck('tamanho')
             ->filter()
-            ->unique('id')
+            ->unique('nome')
             ->values();
-
-        return view('site.produto', [
+      
+        return view('site.pages.produto', [
             'produto' => $produto,
+            'variantes' => $variantesDaCor,
             'imagensProduto' => $imagensProduto,
+            'tamanhos' => $tamanhosProduto,
             'coresDisponiveis' => $coresDisponiveis,
             'tamanhosDisponiveis' => $tamanhosDisponiveis,
         ]);
@@ -285,7 +336,7 @@ class ProdutoController extends Controller
             ],
         ];
 
-        return view('site.busca', ['termoPesquisa' => $termoPesquisa, 'produtos' => $produtosExemplo]);
+        return view('site.pages.busca', ['termoPesquisa' => $termoPesquisa, 'produtos' => $produtosExemplo]);
     }
     
 }

@@ -130,9 +130,9 @@
                 <div class="container-fluid">
                     <div id="carouselBanner" class="carousel slide" data-bs-ride="carousel">
                         <div class="carousel-indicators">
-                            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Banner 1"></button>
-                            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Banner 2"></button>
-                            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Banner 3"></button>
+                            <button type="button" data-bs-target="#carouselBanner" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Banner 1"></button>
+                            <button type="button" data-bs-target="#carouselBanner" data-bs-slide-to="1" aria-label="Banner 2"></button>
+                            <button type="button" data-bs-target="#carouselBanner" data-bs-slide-to="2" aria-label="Banner 3"></button>
                         </div>
                         <div class="carousel-inner">
                             <div class="carousel-item active">
@@ -145,11 +145,11 @@
                                 <img src="{{ asset('image/banner3.png') }}" class="d-block w-100 carousel-image" width="3840" height="1436" loading="lazy" alt="Ofertas especiais com parcelamento e pagamento via Pix na FS Modas">
                             </div>
                         </div>
-                        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+                        <button class="carousel-control-prev" type="button" data-bs-target="#carouselBanner" data-bs-slide="prev">
                             <span class="carousel-control-prev-icon" aria-hidden="true"></span>
                             <span class="visually-hidden">Anterior</span>
                         </button>
-                        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+                        <button class="carousel-control-next" type="button" data-bs-target="#carouselBanner" data-bs-slide="next">
                             <span class="carousel-control-next-icon" aria-hidden="true"></span>
                             <span class="visually-hidden">Próximo</span>
                         </button>
@@ -182,11 +182,11 @@
                             </div>
                         @endforeach
                     </div>
-                    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+                    <button class="carousel-control-prev" type="button" data-bs-target="#carouselCategory" data-bs-slide="prev">
                         <span class="carousel-control-prev-icon" aria-hidden="true"></span>
                         <span class="visually-hidden">Anterior</span>
                     </button>
-                    <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+                    <button class="carousel-control-next" type="button" data-bs-target="#carouselCategory" data-bs-slide="next">
                         <span class="carousel-control-next-icon" aria-hidden="true"></span>
                         <span class="visually-hidden">Próximo</span>
                     </button>
@@ -201,7 +201,7 @@
                             <div class="card h-100 p-3 shadow-sm border">
                                 <div class="d-flex justify-content-between align-items-center mb-3">
                                     <span class="fw-semibold text-uppercase small text-body-secondary">{{ $tipoColecao->nome }}</span>
-                                    <a href="{{ url('/colecoes') }}" class="small text-decoration-none">Ver mais &rsaquo;</a>
+                                    <a href="{{ url('/colecoes') }}" class="small text-decoration-none">Ver mais <i class="fa-solid fa-chevron-right"></i></a>
                                 </div>
                                 <div class="row g-3">
                                     @foreach($tipoColecao->colecoes as $colecao)
@@ -213,6 +213,7 @@
                                                 <a href="{{ url('/colecoes/outono-inverno') }}" class="text-decoration-none text-dark d-block">
                                                     <img src="{{ asset('storage/'. $imagem->url_imagem) }}" class="rounded-2 collection-thumb" width="240" height="145" loading="lazy" alt="{{ $colecao->nome }}">
                                                     <h3 class="h6 fw-semibold mt-2 mb-1">{{ $produto->nome }}</h3>
+                                                    <p class="fw-bold fs-5">R$ {{ number_format($produto->preco_base,2,",",".") }}</p>
                                                     <p class="small text-body-secondary mb-0">{{ $colecao->descricao }}</p>
                                                 </a>
                                             </article>
