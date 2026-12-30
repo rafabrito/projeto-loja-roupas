@@ -162,8 +162,14 @@
             {{-- Cabeçalho da pesquisa --}}
             <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-2 mb-3">
                 <div>
-                    <h1 class="h4 fw-bold mb-1">Resultados para "{{ $termoPesquisa }}"</h1>
-                    <p class="small text-body-secondary mb-0">128 produtos encontrados</p>
+                    <h1 class="h4 fw-bold mb-1">
+                        @if($termoLimpo !== '')
+                            Resultados para "{{ $termoPesquisa }}"
+                        @else
+                            Todos os produtos
+                        @endif
+                    </h1>
+                    <p class="small text-body-secondary mb-0">{{ $totalProdutos ?? count($produtos) }} {{ ($totalProdutos ?? count($produtos)) === 1 ? 'produto encontrado' : 'produtos encontrados' }}</p>
                 </div>
 
                 <div class="d-flex align-items-center gap-2 d-lg-none">
@@ -189,72 +195,76 @@
                             {{-- Categorias --}}
                             <div class="filter-section pt-0 mt-0 border-0">
                                 <h2 class="filter-title">Categorias</h2>
-                                <ul class="list-unstyled mb-0">
-                                    <li><a href="#" class="filter-list-link active"><span>Calça Jeans</span><span class="text-body-secondary small">(48)</span></a></li>
-                                    <li><a href="#" class="filter-list-link"><span>Calça Alfaiataria</span><span class="text-body-secondary small">(26)</span></a></li>
-                                    <li><a href="#" class="filter-list-link"><span>Calça Cargo</span><span class="text-body-secondary small">(19)</span></a></li>
-                                    <li><a href="#" class="filter-list-link"><span>Calça Moletom</span><span class="text-body-secondary small">(21)</span></a></li>
-                                    <li><a href="#" class="filter-list-link"><span>Calça Chino &amp; Sarja</span><span class="text-body-secondary small">(14)</span></a></li>
-                                </ul>
+                                @if(isset($categorias) && $categorias->isNotEmpty())
+                                    <ul class="list-unstyled mb-0">
+                                        @foreach($categorias as $categoria)
+                                            @php
+                                                $catAtiva = (string) request('categoria') === (string) $categoria->id || request('categoria') === $categoria->nome;
+                                                $catUrl = request()->fullUrlWithQuery(['categoria' => $catAtiva ? null : $categoria->id, 'page' => null]);
+                                            @endphp
+                                            <li>
+                                                <a href="{{ $catUrl }}" class="filter-list-link {{ $catAtiva ? 'active' : '' }}">
+                                                    <span>{{ $categoria->nome }}</span>
+                                                    <span class="text-body-secondary small">({{ $categoria->produtos_count }})</span>
+                                                </a>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                @else
+                                    <p class="small text-body-secondary mb-0">Nenhuma categoria encontrada.</p>
+                                @endif
                             </div>
 
                             {{-- Gênero --}}
                             <div class="filter-section">
                                 <h2 class="filter-title">Gênero</h2>
-                                <div class="form-check mb-1">
-                                    <input class="form-check-input" type="checkbox" value="feminino" id="generoFeminino" name="genero[]">
-                                    <label class="form-check-label small" for="generoFeminino">Feminino <span class="text-body-secondary">(68)</span></label>
-                                </div>
-                                <div class="form-check mb-1">
-                                    <input class="form-check-input" type="checkbox" value="masculino" id="generoMasculino" name="genero[]">
-                                    <label class="form-check-label small" for="generoMasculino">Masculino <span class="text-body-secondary">(44)</span></label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" value="unissex" id="generoUnissex" name="genero[]">
-                                    <label class="form-check-label small" for="generoUnissex">Unissex <span class="text-body-secondary">(16)</span></label>
-                                </div>
+                                @php $generosSelecionados = (array) request('genero', []); @endphp
+                                @foreach($generos ?? [] as $genero)
+                                    <div class="form-check mb-1">
+                                        <input class="form-check-input" type="checkbox" value="{{ $genero['slug'] }}" id="genero_{{ $genero['slug'] }}" name="genero[]" {{ in_array($genero['slug'], $generosSelecionados, true) ? 'checked' : '' }} onchange="this.form.submit()">
+                                        <label class="form-check-label small" for="genero_{{ $genero['slug'] }}">
+                                            {{ $genero['nome'] }} <span class="text-body-secondary">({{ $genero['quantidade'] }})</span>
+                                        </label>
+                                    </div>
+                                @endforeach
                             </div>
 
                             {{-- Tamanho --}}
                             <div class="filter-section">
                                 <h2 class="filter-title">Tamanho</h2>
-                                <div class="size-chip-grid">
-                                    @foreach(['PP', 'P', 'M', 'G', 'GG', '36', '38', '40', '42', '44'] as $tamanho)
-                                        <button type="button" class="size-chip {{ $tamanho === 'M' ? 'active' : '' }}">{{ $tamanho }}</button>
-                                    @endforeach
-                                </div>
+                                @php $tamanhosSelecionados = (array) request('tamanho', []); @endphp
+                                @if(isset($tamanhos) && $tamanhos->isNotEmpty())
+                                    <div class="size-chip-grid">
+                                        @foreach($tamanhos as $tamanho)
+                                            @php $tamAtivo = in_array($tamanho, $tamanhosSelecionados, true); @endphp
+                                            <label class="size-chip {{ $tamAtivo ? 'active' : '' }}" style="cursor: pointer;">
+                                                <input type="checkbox" name="tamanho[]" value="{{ $tamanho }}" class="d-none" {{ $tamAtivo ? 'checked' : '' }} onchange="this.form.submit()">
+                                                {{ $tamanho }}
+                                            </label>
+                                        @endforeach
+                                    </div>
+                                @else
+                                    <p class="small text-body-secondary mb-0">Nenhum tamanho disponível.</p>
+                                @endif
                             </div>
 
                             {{-- Cor --}}
                             <div class="filter-section">
                                 <h2 class="filter-title">Cor</h2>
-                                <div class="d-flex flex-column gap-2">
-                                    <label class="color-filter-item">
-                                        <input class="form-check-input mt-0" type="checkbox" name="cor[]" value="preto">
-                                        <span class="color-swatch" style="background-color: #1f1f1f;"></span>
-                                        <span>Preto</span>
-                                    </label>
-                                    <label class="color-filter-item">
-                                        <input class="form-check-input mt-0" type="checkbox" name="cor[]" value="azul-jeans">
-                                        <span class="color-swatch" style="background-color: #3e648c;"></span>
-                                        <span>Azul Jeans</span>
-                                    </label>
-                                    <label class="color-filter-item">
-                                        <input class="form-check-input mt-0" type="checkbox" name="cor[]" value="bege">
-                                        <span class="color-swatch" style="background-color: #d6cfc2;"></span>
-                                        <span>Bege</span>
-                                    </label>
-                                    <label class="color-filter-item">
-                                        <input class="form-check-input mt-0" type="checkbox" name="cor[]" value="verde-militar">
-                                        <span class="color-swatch" style="background-color: #4b5320;"></span>
-                                        <span>Verde Militar</span>
-                                    </label>
-                                    <label class="color-filter-item">
-                                        <input class="form-check-input mt-0" type="checkbox" name="cor[]" value="cinza">
-                                        <span class="color-swatch" style="background-color: #adb5bd;"></span>
-                                        <span>Cinza</span>
-                                    </label>
-                                </div>
+                                @php $coresSelecionadas = (array) request('cor', []); @endphp
+                                @if(isset($cores) && $cores->isNotEmpty())
+                                    <div class="d-flex flex-column gap-2">
+                                        @foreach($cores as $cor)
+                                            <label class="color-filter-item">
+                                                <input class="form-check-input mt-0" type="checkbox" name="cor[]" value="{{ $cor->nome }}" {{ in_array($cor->nome, $coresSelecionadas, true) ? 'checked' : '' }} onchange="this.form.submit()">
+                                                <span class="color-swatch" style="background-color: {{ $cor->codigo_hex ?? '#cccccc' }};"></span>
+                                                <span>{{ $cor->nome }}</span>
+                                            </label>
+                                        @endforeach
+                                    </div>
+                                @else
+                                    <p class="small text-body-secondary mb-0">Nenhuma cor disponível.</p>
+                                @endif
                             </div>
 
                             {{-- Faixa de Preço --}}
@@ -311,18 +321,20 @@
                 {{-- Área principal de resultados --}}
                 <section class="col-12 col-lg-9" aria-label="Lista de produtos encontrados">
                     {{-- Barra de ordenação --}}
+                    @php $ordenarAtual = request('ordenar', 'relevancia'); @endphp
                     <div class="sort-bar p-2 p-md-3 mb-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
                         <div class="d-flex align-items-center flex-wrap gap-2">
                             <span class="small fw-semibold text-body-secondary me-1">Ordenar por:</span>
-                            <a href="#" class="sort-pill active">Mais relevantes</a>
-                            <a href="#" class="sort-pill">Mais vendidos</a>
-                            <a href="#" class="sort-pill">Menor preço</a>
-                            <a href="#" class="sort-pill">Maior preço</a>
-                            <a href="#" class="sort-pill">Lançamentos</a>
+                            <a href="{{ request()->fullUrlWithQuery(['ordenar' => 'relevancia', 'page' => null]) }}" class="sort-pill {{ $ordenarAtual === 'relevancia' ? 'active' : '' }}">Mais relevantes</a>
+                            <a href="{{ request()->fullUrlWithQuery(['ordenar' => 'menor_preco', 'page' => null]) }}" class="sort-pill {{ $ordenarAtual === 'menor_preco' ? 'active' : '' }}">Menor preço</a>
+                            <a href="{{ request()->fullUrlWithQuery(['ordenar' => 'maior_preco', 'page' => null]) }}" class="sort-pill {{ $ordenarAtual === 'maior_preco' ? 'active' : '' }}">Maior preço</a>
+                            <a href="{{ request()->fullUrlWithQuery(['ordenar' => 'lancamentos', 'page' => null]) }}" class="sort-pill {{ $ordenarAtual === 'lancamentos' ? 'active' : '' }}">Lançamentos</a>
                         </div>
 
                         <div class="d-none d-sm-flex align-items-center gap-2 small text-body-secondary">
-                            <span>Exibindo 1–8 de 128</span>
+                            @if(isset($produtosPaginados))
+                                <span>Exibindo {{ $produtosPaginados->firstItem() ?? 0 }}–{{ $produtosPaginados->lastItem() ?? 0 }} de {{ $totalProdutos ?? 0 }}</span>
+                            @endif
                         </div>
                     </div>
 
@@ -363,9 +375,9 @@
                                             <i class="fa-regular fa-heart" aria-hidden="true"></i>
                                         </button>
 
-                                        <a href="{{ url('/carrinho') }}" class="btn btn-dark search-cart-btn" aria-label="Adicionar {{ $produto['titulo'] }} ao carrinho">
+                                        <button class="btn btn-dark search-cart-btn" data-product-id="{{ $produto['id'] }}" aria-label="Adicionar {{ $produto['id'] }} ao carrinho">
                                             <i class="fa-solid fa-cart-plus" aria-hidden="true"></i>
-                                        </a>
+                                        </button>
 
                                         <div class="search-color-dots mb-2" aria-label="Cores disponíveis">
                                             @foreach($produto['cores'] as $cor)
@@ -406,22 +418,11 @@
                     </div>
 
                     {{-- Paginação --}}
-                    <nav aria-label="Paginação de resultados" class="mt-4 d-flex justify-content-center">
-                        <ul class="pagination pagination-sm mb-0">
-                            <li class="page-item disabled">
-                                <span class="page-link">Anterior</span>
-                            </li>
-                            <li class="page-item active" aria-current="page">
-                                <span class="page-link bg-dark border-dark">1</span>
-                            </li>
-                            <li class="page-item"><a class="page-link text-dark" href="#">2</a></li>
-                            <li class="page-item"><a class="page-link text-dark" href="#">3</a></li>
-                            <li class="page-item"><a class="page-link text-dark" href="#">4</a></li>
-                            <li class="page-item">
-                                <a class="page-link text-dark" href="#">Próxima</a>
-                            </li>
-                        </ul>
-                    </nav>
+                    @if(isset($produtosPaginados) && $produtosPaginados->hasPages())
+                        <!-- <nav aria-label="Paginação de resultados" class="mt-4 d-flex justify-content-center"> -->
+                            {{ $produtosPaginados->links('vendor.pagination.bootstrap-4') }}
+                        <!-- </nav> -->
+                    @endif
                 </section>
             </div>
         </div>
@@ -482,4 +483,384 @@
             </form>
         </div>
     </div>
+
+    {{-- Modal de Compra Rápida do Produto --}}
+    <div class="modal fade" id="homeProductModal" tabindex="-1" aria-labelledby="modalProdutoNome" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header border-bottom-0 pb-0">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body pt-2 pb-4 px-3 px-md-4">
+                    <div class="row g-4">
+                        {{-- Coluna Esquerda: Galeria de Imagens --}}
+                        <div class="col-12 col-lg-6">
+                            <div class="home-modal-gallery">
+                                <div class="home-modal-thumbs-col">
+                                    <div class="product-thumbs" id="modalListaMiniaturas" role="list" aria-label="Miniaturas do produto"></div>
+                                </div>
+                                <div class="home-modal-main-col">
+                                    <div class="home-modal-main-img-box">
+                                        <img src="{{ asset('image/banner1.png') }}" alt="Imagem do produto" id="modalImagemPrincipal">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {{-- Coluna Direita: Informações, Variantes, Favorito e Carrinho --}}
+                        <div class="col-12 col-lg-6 d-flex flex-column">
+                            <div class="small text-body-secondary mb-1">
+                                SKU: <strong id="modalProdutoSku" class="text-dark">-</strong>
+                                &nbsp;|&nbsp;
+                                <span id="modalProdutoVendidos">0 vendidos</span>
+                            </div>
+
+                            <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
+                                <h2 class="h4 fw-bold mb-0" id="modalProdutoNome">Produto</h2>
+                                <button type="button" class="product-circle-btn home-modal-fav-btn" id="modalBtnFavorito" aria-label="Marcar como favorito" aria-pressed="false" title="Marcar como favorito">
+                                    <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                                </button>
+                            </div>
+
+                            <div class="d-flex align-items-center gap-2 mb-3">
+                                <span class="fw-semibold small" id="modalProdutoRate">4.9</span>
+                                <div class="product-rating-stars" aria-label="Avaliação do produto">
+                                    <i class="fa-solid fa-star" aria-hidden="true"></i>
+                                    <i class="fa-solid fa-star" aria-hidden="true"></i>
+                                    <i class="fa-solid fa-star" aria-hidden="true"></i>
+                                    <i class="fa-solid fa-star" aria-hidden="true"></i>
+                                    <i class="fa-solid fa-star-half-stroke" aria-hidden="true"></i>
+                                </div>
+                                <span class="small text-body-secondary" id="modalProdutoTotalAvaliacoes">(0 avaliações)</span>
+                            </div>
+
+                            <div class="border-top border-bottom py-2 mb-3">
+                                <span class="fs-3 fw-bold text-dark" id="modalProdutoPreco">R$ 0,00</span>
+                            </div>
+
+                            {{-- Seletor de Cor --}}
+                            <div class="mb-3" id="modalBlocoCores">
+                                <div class="small fw-semibold mb-2">
+                                    Cor: <span id="modalCorSelecionadaLabel" class="fw-normal text-body-secondary">Escolha</span>
+                                </div>
+                                <div class="d-flex flex-wrap gap-2" id="modalListaCores" role="radiogroup" aria-label="Selecione a cor"></div>
+                            </div>
+
+                            {{-- Seletor de Tamanho --}}
+                            <div class="mb-3">
+                                <div class="small fw-semibold mb-2">
+                                    Tamanho: <span id="modalTamanhoSelecionadoLabel" class="fw-normal text-body-secondary">Escolha</span>
+                                </div>
+                                <div class="d-flex flex-wrap gap-2" id="modalListaTamanhos" role="radiogroup" aria-label="Selecione o tamanho"></div>
+                            </div>
+
+                            {{-- Botão Adicionar ao Carrinho --}}
+                            <div class="d-grid gap-2 mt-auto">
+                                <button type="button" class="btn btn-dark btn-lg fs-6 fw-semibold" id="modalBtnAdicionarCarrinho" disabled>
+                                    <i class="fa-solid fa-cart-plus me-1" aria-hidden="true"></i>
+                                    Adicionar ao carrinho
+                                </button>
+                                <div id="modalCarrinhoFeedback" class="small text-success fw-semibold d-none"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @push('scripts')
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                const produtosModalData = @json($produtosModalData ?? []);
+                const modalEl = document.getElementById('homeProductModal');
+                if (!modalEl) return;
+
+                const modalInstance = bootstrap.Modal.getOrCreateInstance(modalEl);
+                const mainImgEl = document.getElementById('modalImagemPrincipal');
+                const thumbsEl = document.getElementById('modalListaMiniaturas');
+                const skuEl = document.getElementById('modalProdutoSku');
+                const vendidosEl = document.getElementById('modalProdutoVendidos');
+                const nomeEl = document.getElementById('modalProdutoNome');
+                const favBtn = document.getElementById('modalBtnFavorito');
+                const rateEl = document.getElementById('modalProdutoRate');
+                const totalAvaliacoesEl = document.getElementById('modalProdutoTotalAvaliacoes');
+                const precoEl = document.getElementById('modalProdutoPreco');
+                const blocoCoresEl = document.getElementById('modalBlocoCores');
+                const corLabelEl = document.getElementById('modalCorSelecionadaLabel');
+                const listaCoresEl = document.getElementById('modalListaCores');
+                const tamanhoLabelEl = document.getElementById('modalTamanhoSelecionadoLabel');
+                const listaTamanhosEl = document.getElementById('modalListaTamanhos');
+                const addToCartBtn = document.getElementById('modalBtnAdicionarCarrinho');
+                const cartFeedbackEl = document.getElementById('modalCarrinhoFeedback');
+
+                const favoritos = new Set();
+                let produtoAtual = null;
+                let colorSelecionadaId = null;
+                let tamanhoSelecionadoId = null;
+                let varianteSelecionada = null;
+
+                function formatarVendidos(qtd) {
+                    const numero = Number(qtd) || 0;
+                    return `+${numero.toLocaleString('pt-BR')} vendidos`;
+                }
+
+                function updateFavoriteButtonState(productId) {
+                    if (!favBtn) return;
+                    const isFav = favoritos.has(String(productId));
+                    favBtn.classList.toggle('active', isFav);
+                    favBtn.setAttribute('aria-pressed', isFav ? 'true' : 'false');
+                    const icon = favBtn.querySelector('i');
+                    if (icon) {
+                        icon.classList.toggle('fa-solid', isFav);
+                        icon.classList.toggle('fa-regular', !isFav);
+                    }
+                }
+
+                function updateAddToCartState() {
+                    if (!addToCartBtn || !produtoAtual) return;
+                    const variantes = produtoAtual.variantes || [];
+                    if (variantes.length === 0) {
+                        addToCartBtn.disabled = true;
+                        return;
+                    }
+
+                    const isSingleVariant = variantes.length === 1;
+                    const corPronta = isSingleVariant || corSelecionadaId !== null;
+                    const tamanhoPronto = tamanhoSelecionadoId !== null;
+
+                    addToCartBtn.disabled = !(corPronta && tamanhoPronto);
+                }
+
+                function renderGallery(imagens, nomeProduto) {
+                    const imgs = Array.isArray(imagens) && imagens.length > 0
+                        ? imagens
+                        : [@json(asset('image/banner1.png'))];
+
+                    mainImgEl.src = imgs[0];
+                    mainImgEl.alt = nomeProduto || 'Produto';
+
+                    thumbsEl.innerHTML = imgs.map((url, index) => `
+                        <button
+                            type="button"
+                            class="product-thumb-btn ${index === 0 ? 'active' : ''}"
+                            data-image="${url}"
+                            aria-label="Visualizar imagem ${index + 1}">
+                            <img src="${url}" alt="Miniatura ${index + 1}" loading="lazy">
+                        </button>
+                    `).join('');
+
+                    thumbsEl.querySelectorAll('.product-thumb-btn').forEach((btn) => {
+                        btn.addEventListener('click', function () {
+                            thumbsEl.querySelectorAll('.product-thumb-btn').forEach((b) => b.classList.remove('active'));
+                            this.classList.add('active');
+                            mainImgEl.src = this.dataset.image;
+                        });
+                    });
+                }
+
+                function updateVariantDetails(variante) {
+                    if (!variante) return;
+                    varianteSelecionada = variante;
+                    skuEl.textContent = variante.sku || '-';
+                    vendidosEl.textContent = formatarVendidos(variante.vendidos);
+                    precoEl.textContent = 'R$ ' + (variante.preco_formatado || produtoAtual.preco_base_formatado || '0,00');
+                }
+
+                function renderSizes(variantesDaCor) {
+                    if (!Array.isArray(variantesDaCor) || variantesDaCor.length === 0) {
+                        listaTamanhosEl.innerHTML = '<span class="small text-body-secondary">Nenhum tamanho disponível.</span>';
+                        return;
+                    }
+
+                    listaTamanhosEl.innerHTML = variantesDaCor.map((variante) => {
+                        if (!variante.tamanho) return '';
+                        const disponivel = Boolean(variante.tamanho.disponivel);
+                        return `
+                            <button
+                                type="button"
+                                class="size-option-btn"
+                                data-size-id="${variante.tamanho.id}"
+                                data-size-name="${variante.tamanho.nome}"
+                                data-variante-id="${variante.id}"
+                                ${disponivel ? '' : 'disabled'}>
+                                ${variante.tamanho.nome}
+                            </button>
+                        `;
+                    }).join('');
+
+                    listaTamanhosEl.querySelectorAll('.size-option-btn').forEach((btn) => {
+                        btn.addEventListener('click', function () {
+                            if (this.disabled) return;
+                            listaTamanhosEl.querySelectorAll('.size-option-btn').forEach((b) => b.classList.remove('active'));
+                            this.classList.add('active');
+
+                            tamanhoSelecionadoId = Number(this.dataset.sizeId);
+                            tamanhoLabelEl.textContent = this.dataset.sizeName;
+
+                            const varianteId = Number(this.dataset.varianteId);
+                            const found = (produtoAtual.variantes || []).find((v) => Number(v.id) === varianteId);
+                            if (found) {
+                                updateVariantDetails(found);
+                            }
+
+                            updateAddToCartState();
+                        });
+                    });
+                }
+
+                function selectColor(colorId, colorName) {
+                    corSelecionadaId = colorId;
+                    tamanhoSelecionadoId = null;
+                    tamanhoLabelEl.textContent = 'Escolha';
+                    corLabelEl.textContent = colorName || 'Única';
+
+                    const variantes = produtoAtual.variantes || [];
+                    const variantesDaCor = variantes.filter((v) => v.cor && Number(v.cor.id) === Number(colorId));
+                    const referencia = variantesDaCor[0] || variantes[0];
+
+                    const imagensDaCor = Array.from(new Set(
+                        variantesDaCor.flatMap((v) => v.imagens || [])
+                    ));
+
+                    renderGallery(imagensDaCor.length ? imagensDaCor : (referencia?.imagens || []), produtoAtual.nome);
+                    updateVariantDetails(referencia);
+                    renderSizes(variantesDaCor.length ? variantesDaCor : variantes);
+                    updateAddToCartState();
+                }
+
+                function renderColors(variantes) {
+                    const coresMap = new Map();
+                    variantes.forEach((v) => {
+                        if (v.cor && !coresMap.has(v.cor.id)) {
+                            coresMap.set(v.cor.id, v.cor);
+                        }
+                    });
+                    const cores = Array.from(coresMap.values());
+
+                    if (variantes.length <= 1 || cores.length === 0) {
+                        if (cores.length === 1) {
+                            corLabelEl.textContent = cores[0].nome;
+                            listaCoresEl.innerHTML = `
+                                <button type="button" class="color-option-btn active" disabled>
+                                    <span class="color-swatch-dot" style="background-color: ${cores[0].codigo_hex || '#ccc'};"></span>
+                                    <span>${cores[0].nome}</span>
+                                </button>
+                            `;
+                            blocoCoresEl.classList.remove('d-none');
+                        } else {
+                            blocoCoresEl.classList.add('d-none');
+                        }
+                        return;
+                    }
+
+                    blocoCoresEl.classList.remove('d-none');
+                    corLabelEl.textContent = 'Escolha';
+                    listaCoresEl.innerHTML = cores.map((cor) => `
+                        <button
+                            type="button"
+                            class="color-option-btn"
+                            data-color-id="${cor.id}"
+                            data-color-name="${cor.nome}"
+                            aria-pressed="false">
+                            <span class="color-swatch-dot" style="background-color: ${cor.codigo_hex || '#ccc'};"></span>
+                            <span>${cor.nome}</span>
+                        </button>
+                    `).join('');
+
+                    listaCoresEl.querySelectorAll('.color-option-btn').forEach((btn) => {
+                        btn.addEventListener('click', function () {
+                            listaCoresEl.querySelectorAll('.color-option-btn').forEach((b) => {
+                                b.classList.remove('active');
+                                b.setAttribute('aria-pressed', 'false');
+                            });
+                            this.classList.add('active');
+                            this.setAttribute('aria-pressed', 'true');
+                            selectColor(Number(this.dataset.colorId), this.dataset.colorName);
+                        });
+                    });
+                }
+
+                function openProductModal(produtoId) {
+                    const produto = produtosModalData[produtoId];
+                    if (!produto) return;
+
+                    produtoAtual = produto;
+                    corSelecionadaId = null;
+                    tamanhoSelecionadoId = null;
+                    varianteSelecionada = null;
+
+                    cartFeedbackEl.classList.add('d-none');
+                    cartFeedbackEl.textContent = '';
+
+                    nomeEl.textContent = produto.nome;
+                    rateEl.textContent = produto.rate || '4.9';
+                    totalAvaliacoesEl.textContent = `(${produto.total_avaliacoes || 0} avaliações)`;
+                    tamanhoLabelEl.textContent = 'Escolha';
+                    updateFavoriteButtonState(produto.id);
+
+                    const variantes = produto.variantes || [];
+                    const primeiraVariante = variantes[0] || null;
+
+                    if (primeiraVariante) {
+                        renderGallery(primeiraVariante.imagens, produto.nome);
+                        updateVariantDetails(primeiraVariante);
+
+                        const variantesPrimeiraCor = primeiraVariante.cor
+                            ? variantes.filter((variante) => variante.cor && Number(variante.cor.id) === Number(primeiraVariante.cor.id))
+                            : variantes;
+                        console.log(variantesPrimeiraCor);
+
+                        renderColors(variantes);
+                        renderSizes(variantesPrimeiraCor);
+
+                        if (variantes.length === 1 && primeiraVariante.cor) {
+                            corSelecionadaId = Number(primeiraVariante.cor.id);
+                        }
+                    } else {
+                        renderGallery([], produto.nome);
+                        skuEl.textContent = '-';
+                        vendidosEl.textContent = '0 vendidos';
+                        precoEl.textContent = 'R$ ' + (produto.preco_base_formatado || '0,00');
+                        blocoCoresEl.classList.add('d-none');
+                        listaTamanhosEl.innerHTML = '<span class="small text-body-secondary">Nenhuma variante disponível.</span>';
+                    }
+
+                    updateAddToCartState();
+                    modalInstance.show();
+                }
+
+                document.querySelectorAll('.search-cart-btn').forEach((btn) => {
+                    btn.addEventListener('click', function () {
+                        const produtoId = this.dataset.productId;
+                        if (produtoId) {
+                            openProductModal(produtoId);
+                        }
+                    });
+                });
+
+                if (favBtn) {
+                    favBtn.addEventListener('click', function () {
+                        if (!produtoAtual) return;
+                        const id = String(produtoAtual.id);
+                        if (favoritos.has(id)) {
+                            favoritos.delete(id);
+                        } else {
+                            favoritos.add(id);
+                        }
+                        updateFavoriteButtonState(id);
+                    });
+                }
+
+                if (addToCartBtn) {
+                    addToCartBtn.addEventListener('click', function () {
+                        if (this.disabled || !produtoAtual) return;
+                        const corTexto = corLabelEl.textContent !== 'Escolha' ? `Cor: ${corLabelEl.textContent} | ` : '';
+                        cartFeedbackEl.textContent = `Produto adicionado ao carrinho (${corTexto}Tamanho: ${tamanhoLabelEl.textContent}).`;
+                        cartFeedbackEl.classList.remove('d-none');
+                    });
+                }
+            });
+        </script>
+    @endpush
 @endsection
