@@ -19,7 +19,7 @@ class CategoriaFactory extends Factory
     public function definition(): array
     {   
         $categorias = [
-            'Camisetas', 'Vestidos', 'Calças Jeans', 'Jaquetas',
+            'Camisetas', 'Vestidos', 'Calças Jeans', 'Bermudas', 'Jaquetas',
             'Moletons', 'Camisas', 'Saias', 'Moda Fitness',
             'Acessórios', 'Calçados', 'Blazers', 'Shorts',
             'Tricôs', 'Moda Praia', 'Pijamas', 'Bolsas'

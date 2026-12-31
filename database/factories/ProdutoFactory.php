@@ -21,8 +21,8 @@ class ProdutoFactory extends Factory
      */
     public function definition(): array
     {
-        $adjetivos = ['Básica', 'Oversized', 'Slim Fit', 'Cropped', 'Alfaiataria', 'Moletom'];
-        $tipos = ['Camiseta', 'Calça Jeans', 'Jaqueta', 'Vestido', 'Camisa Social', 'Bermuda'];
+        $adjetivos = ['Básica', 'Oversized', 'Slim Fit', 'Cropped', 'Alfaiataria', 'Moletom', 'Linho'];
+        $tipos = ['Camiseta', 'Calça Jeans', 'Jaqueta', 'Vestido', 'Camisa Social', 'Bermuda', 'Calça'];
         $materiais = ['100% Algodão', 'Algodão Egípcio', 'Linho', 'Denim', 'Poliéster', 'Malha Canelada'];
         $genero = ['masculino', 'feminino', 'unissex', 'infantil'];
 

@@ -11,7 +11,7 @@
 
     <body class="bg-light has-mobile-bottom-nav">
         <header id="siteHeader" class="site-header-sticky">
-            @include('site.includes.header-home')
+            @include('site.includes.header')
         </header>
 
         <main>
@@ -31,7 +31,7 @@
             <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
         </button>
 
-        @include('site.includes.mobile-bottom-nav')
+        @include('site.includes.mobile-nav')
 
         <!-- Js Global -->
         <script src="{{ asset('js/bootstrap.bundle.min.js') }}" defer></script>

@@ -55,7 +55,7 @@
                 'preco' => '159,90',
                 'preco_antigo' => '199,90',
                 'desconto' => '-20%',
-                'imagem' => asset('storage/produtos/produto2.jpg'),
+                'imagem' => asset('storage/produtos/camiseta_alfaiataria.jpeg'),
                 'url' => url('/produtos/camisa-social-linho-misto'),
             ],
             [
@@ -63,7 +63,7 @@
                 'preco' => '119,90',
                 'preco_antigo' => '149,90',
                 'desconto' => '-20%',
-                'imagem' => asset('storage/produtos/produto3.jpg'),
+                'imagem' => asset('storage/produtos/blusa_trico_creme.jpeg'),
                 'url' => url('/produtos/blusa-trico-modal'),
             ],
             [
@@ -71,7 +71,7 @@
                 'preco' => '189,90',
                 'preco_antigo' => '239,90',
                 'desconto' => '-21%',
-                'imagem' => asset('storage/produtos/produto4.jpg'),
+                'imagem' => asset('storage/produtos/calca_alfaiataria_preta.jpeg'),
                 'url' => url('/produtos/calca-alfaiataria-reta'),
             ],
             [
@@ -79,7 +79,7 @@
                 'preco' => '79,90',
                 'preco_antigo' => null,
                 'desconto' => null,
-                'imagem' => asset('storage/produtos/produto5.jpg'),
+                'imagem' => asset('storage/produtos/camiseta_basica.jpeg'),
                 'url' => url('/produtos/camiseta-basica-algodao'),
             ],
             [
@@ -87,7 +87,7 @@
                 'preco' => '219,90',
                 'preco_antigo' => '269,90',
                 'desconto' => '-19%',
-                'imagem' => asset('storage/produtos/produto6.jpg'),
+                'imagem' => asset('storage/produtos/calca_jeans_masculino_modelo.jpeg'),
                 'url' => url('/produtos/jaqueta-cropped-sarja'),
             ],
         ];
@@ -189,7 +189,7 @@
                         <div class="product-gallery-wrapper">
                             <div class="row g-2 flex-column-reverse flex-md-row">
                                 <div class="col-12 col-md-2">
-                                    <div class="product-thumbs" role="list" aria-label="Miniaturas do produto">
+                                    <div class="product-thumbs" id="listaMiniaturasProduto" role="list" aria-label="Miniaturas do produto">
                                         @foreach($imagensProduto as $index => $url_imagem)
                                             <button
                                                 type="button"
@@ -230,6 +230,9 @@
                     <div class="col-12 col-md-7 col-lg-4">
                         <div class="product-condition-meta mb-1">
                             Novo &nbsp;|&nbsp; +1.200 vendidos &nbsp;|&nbsp; Marca: <strong class="text-dark">{{ $produto->marca->nome }}</strong>
+                            @if(isset($variantes) && $variantes->isNotEmpty())
+                                &nbsp;|&nbsp; SKU: <strong id="skuVarianteLabel" class="text-dark">{{ $variantes->first()->sku }}</strong>
+                            @endif
                         </div>
     
                         <h1 class="product-title mb-2">{{ $produto->nome }}</h1>
@@ -254,15 +257,15 @@
                                 $precoPix = $produto->preco_base * 0.95;
                                 $valorParcela = $produto->preco_base / 6;
                             @endphp
-                            <div class="product-price-old">R$ {{ number_format($precoAntigo, 2, ',', '.') }}</div>
+                            <div class="product-price-old" id="precoAntigoProduto">R$ {{ number_format($precoAntigo, 2, ',', '.') }}</div>
                             <div class="d-flex align-items-center gap-2 mt-1">
-                                <span class="product-price-current">R$ {{ number_format($produto->preco_base, 2, ',', '.') }}</span>
+                                <span class="product-price-current" id="precoAtualProduto">R$ {{ number_format($produto->preco_base, 2, ',', '.') }}</span>
                                 <span class="product-discount-badge">{{ $descontoPercentual }}% OFF</span>
                             </div>
                             <div class="small text-body-secondary mt-1">
-                                em até <strong class="text-dark">6x de R$ {{ number_format($valorParcela, 2, ',', '.') }} sem juros</strong>
+                                em até <strong class="text-dark" id="precoParcelaProduto">6x de R$ {{ number_format($valorParcela, 2, ',', '.') }} sem juros</strong>
                             </div>
-                            <div class="product-pix-price mt-1">
+                            <div class="product-pix-price mt-1" id="precoPixProduto">
                                 <i class="fa-brands fa-pix me-1" aria-hidden="true"></i>
                                 R$ {{ number_format($precoPix, 2, ',', '.') }} no Pix (5% de desconto)
                             </div>
@@ -278,6 +281,7 @@
                                     <button
                                         type="button"
                                         class="color-option-btn {{ $index === 0 ? 'active' : '' }}"
+                                        data-color-id="{{ $cor->id }}"
                                         data-color-name="{{ $cor->nome }}"
                                         aria-pressed="{{ $index === 0 ? 'true' : 'false' }}">
                                         <span class="color-swatch-dot" style="background-color: {{ $cor->codigo_hex }};"></span>
@@ -295,11 +299,11 @@
                                     <i class="fa-solid fa-ruler-horizontal me-1" aria-hidden="true"></i>Guia de medidas
                                 </button>
                             </div>
-                            <div class="d-flex flex-wrap gap-2" role="radiogroup" aria-label="Selecione o tamanho">
+                            <div class="d-flex flex-wrap gap-2" id="listaTamanhosProduto" role="radiogroup" aria-label="Selecione o tamanho">
                                 @foreach($tamanhosDisponiveis as $tamanho)
                                     <button
                                         type="button"
-                                        class="size-option-btn {{ $tamanho->nome === 'M' ? 'active' : '' }}"
+                                        class="size-option-btn"
                                         data-size="{{ $tamanho->nome }}"
                                         {{ $tamanho->disponivel?->value ? 'active' : 'disabled' }}>
                                         {{ $tamanho->nome }}
@@ -624,11 +628,17 @@
         <script>
             document.addEventListener('DOMContentLoaded', function () {
                 const mainImg = document.getElementById('imagemPrincipalProduto');
-                const thumbButtons = document.querySelectorAll('.product-thumb-btn');
+                const thumbsContainer = document.getElementById('listaMiniaturasProduto');
                 const colorButtons = document.querySelectorAll('.color-option-btn');
                 const colorLabel = document.getElementById('corSelecionadaLabel');
-                const sizeButtons = document.querySelectorAll('.size-option-btn');
+                const sizesContainer = document.getElementById('listaTamanhosProduto');
                 const sizeLabel = document.getElementById('tamanhoSelecionadoLabel');
+                const skuLabel = document.getElementById('skuVarianteLabel');
+                const oldPriceEl = document.getElementById('precoAntigoProduto');
+                const currentPriceEl = document.getElementById('precoAtualProduto');
+                const installmentPriceEl = document.getElementById('precoParcelaProduto');
+                const pixPriceEl = document.getElementById('precoPixProduto');
+                const variantesUrl = @json(route('produto.variantes', $produto->id));
                 const qtyInput = document.getElementById('inputQuantidade');
                 const btnMinus = document.getElementById('btnQtdMenos');
                 const btnPlus = document.getElementById('btnQtdMais');
@@ -637,15 +647,137 @@
                 const inputCep = document.getElementById('inputCepFrete');
                 const cepResult = document.getElementById('resultadoFreteCep');
 
-                thumbButtons.forEach((btn) => {
-                    btn.addEventListener('click', function () {
-                        thumbButtons.forEach((item) => item.classList.remove('active'));
-                        this.classList.add('active');
-                        if (mainImg && this.dataset.image) {
-                            mainImg.src = this.dataset.image;
-                        }
+                function bindThumbEvents() {
+                    const thumbButtons = document.querySelectorAll('.product-thumb-btn');
+                    thumbButtons.forEach((btn) => {
+                        btn.addEventListener('click', function () {
+                            thumbButtons.forEach((item) => item.classList.remove('active'));
+                            this.classList.add('active');
+                            if (mainImg && this.dataset.image) {
+                                mainImg.src = this.dataset.image;
+                            }
+                        });
                     });
-                });
+                }
+
+                function atualizarDadosVariante(variante) {
+                    if (!variante) return;
+
+                    if (skuLabel) {
+                        skuLabel.textContent = variante.sku || '-';
+                    }
+                    if (oldPriceEl && variante.preco_antigo_formatado) {
+                        oldPriceEl.textContent = 'R$ ' + variante.preco_antigo_formatado;
+                    }
+                    if (currentPriceEl && variante.preco_formatado) {
+                        currentPriceEl.textContent = 'R$ ' + variante.preco_formatado;
+                    }
+                    if (installmentPriceEl && variante.parcela_formatada) {
+                        installmentPriceEl.textContent = '6x de R$ ' + variante.parcela_formatada + ' sem juros';
+                    }
+                    if (pixPriceEl && variante.preco_pix_formatado) {
+                        pixPriceEl.innerHTML = '<i class="fa-brands fa-pix me-1" aria-hidden="true"></i>R$ ' + variante.preco_pix_formatado + ' no Pix (5% de desconto)';
+                    }
+                }
+
+                function bindSizeEvents(variantesMap = {}) {
+                    const sizeButtons = document.querySelectorAll('.size-option-btn');
+                    sizeButtons.forEach((btn) => {
+                        btn.addEventListener('click', function () {
+                            if (this.disabled) return;
+                            sizeButtons.forEach((item) => item.classList.remove('active'));
+                            this.classList.add('active');
+                            if (sizeLabel) {
+                                sizeLabel.textContent = this.dataset.size;
+                            }
+                            const varianteId = this.dataset.varianteId;
+                            if (varianteId && variantesMap[varianteId]) {
+                                atualizarDadosVariante(variantesMap[varianteId]);
+                            }
+                        });
+                    });
+                }
+
+                function renderizarGaleria(imagens, nomeCor) {
+                    if (!thumbsContainer || !Array.isArray(imagens) || imagens.length === 0) return;
+
+                    if (mainImg) {
+                        mainImg.src = imagens[0];
+                        mainImg.alt = @json($produto->nome) + (nomeCor ? ' - ' + nomeCor : '');
+                    }
+
+                    thumbsContainer.innerHTML = imagens.map((url, index) => `
+                        <button
+                            type="button"
+                            class="product-thumb-btn ${index === 0 ? 'active' : ''}"
+                            data-image="${url}"
+                            aria-label="Visualizar imagem ${index + 1}">
+                            <img src="${url}" alt="Miniatura ${index + 1}" loading="lazy">
+                        </button>
+                    `).join('');
+
+                    bindThumbEvents();
+                }
+
+                function renderizarTamanhos(variantes) {
+                    if (!sizesContainer || !Array.isArray(variantes)) return;
+
+                    const variantesMap = {};
+                    let primeiroTamanhoAtivo = null;
+
+                    sizesContainer.innerHTML = variantes.map((variante) => {
+                        if (!variante.tamanho) return '';
+                        variantesMap[variante.id] = variante;
+                        const disponivel = Boolean(variante.tamanho.disponivel);
+                        const isFirstActive = disponivel && !primeiroTamanhoAtivo;
+                        if (isFirstActive) {
+                            primeiroTamanhoAtivo = variante;
+                        }
+
+                        return `
+                            <button
+                                type="button"
+                                class="size-option-btn ${isFirstActive ? 'active' : ''}"
+                                data-size="${variante.tamanho.nome}"
+                                data-variante-id="${variante.id}"
+                                ${disponivel ? '' : 'disabled'}>
+                                ${variante.tamanho.nome}
+                            </button>
+                        `;
+                    }).join('');
+
+                    if (sizeLabel) {
+                        sizeLabel.textContent = primeiroTamanhoAtivo?.tamanho?.nome || 'Escolha';
+                    }
+
+                    atualizarDadosVariante(primeiroTamanhoAtivo || variantes[0]);
+                    bindSizeEvents(variantesMap);
+                }
+
+                async function carregarVariantesPorCor(corId, nomeCor) {
+                    try {
+                        const response = await fetch(`${variantesUrl}?cor_id=${encodeURIComponent(corId)}`, {
+                            method: 'GET',
+                            headers: {
+                                'Accept': 'application/json',
+                                'X-Requested-With': 'XMLHttpRequest',
+                            },
+                        });
+
+                        if (!response.ok) {
+                            throw new Error('Erro ao carregar variantes do produto.');
+                        }
+
+                        const data = await response.json();
+                        renderizarGaleria(data.imagens, nomeCor);
+                        renderizarTamanhos(data.variantes);
+                    } catch (error) {
+                        console.error('Falha na requisição AJAX da variante:', error);
+                    }
+                }
+
+                bindThumbEvents();
+                bindSizeEvents();
 
                 colorButtons.forEach((btn) => {
                     btn.addEventListener('click', function () {
@@ -658,16 +790,8 @@
                         if (colorLabel) {
                             colorLabel.textContent = this.dataset.colorName;
                         }
-                    });
-                });
-
-                sizeButtons.forEach((btn) => {
-                    btn.addEventListener('click', function () {
-                        if (this.disabled) return;
-                        sizeButtons.forEach((item) => item.classList.remove('active'));
-                        this.classList.add('active');
-                        if (sizeLabel) {
-                            sizeLabel.textContent = this.dataset.size;
+                        if (this.dataset.colorId) {
+                            carregarVariantesPorCor(this.dataset.colorId, this.dataset.colorName);
                         }
                     });
                 });

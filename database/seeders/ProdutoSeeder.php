@@ -52,23 +52,23 @@ class ProdutoSeeder extends Seeder
                     ];
 
                     foreach($cores as $cor) {
-                        $cor_info = Cor::factory()->create([
+                        $corInfo = Cor::factory()->create([
                             'nome' => $cor['nome'],
                             'codigo_hex' => $cor['hex'],
                         ]);
                         
                         $ordem = 1;
                         foreach($tamanhos as $tamanho) {
-                            $tamanho_info = Tamanho::factory()->create([
+                            $tamanhoInfo = Tamanho::factory()->create([
                                 'nome' => $tamanho['nome'],
                                 'sistema' => $tamanho['sistema'],
                             ]);
 
                             $variacao = VarianteProduto::factory()->create([
                                 'produto_id' => $produto->id,
-                                'cor_id' => $cor_info->id,
-                                'tamanho_id' => $tamanho_info->id,
-                                'sku' => strtoupper(Str::random(3)) . '-' . $tamanho_info->nome . '-' . fake()->unique()->numerify('#####'),
+                                'cor_id' => $corInfo->id,
+                                'tamanho_id' => $tamanhoInfo->id,
+                                'sku' => strtoupper(Str::random(3)) . '-' . $tamanhoInfo->nome . '-' . fake()->unique()->numerify('#####'),
                                 'preco' => $produto->preco_base, // usará o preco_base
                                 'peso' => fake()->randomFloat(2, 1.5, 5.9),
                                 'ativo' => true,
@@ -76,9 +76,13 @@ class ProdutoSeeder extends Seeder
 
                             // Lista imagens dentro de storage/app/public/produtos
                             $imagens = Storage::disk('public')->files('produtos');
+                            
+                            // retira a acentuação do nome do produto e separa as palavras
+                            $nomeProduto = explode(' ', iconv('UTF-8', 'ASCII//TRANSLIT', strtolower($produto->nome)));
 
-                            // Filtra apenas extensões válidas (opcional, evita .gitignore ou arquivos ocultos)
+                            // Filtra apenas extensões válidas (opcional, evita .sgitignore ou arquivos ocultos)
                             $imagens = array_filter($imagens, fn ($file) => preg_match('/\.(jpg|jpeg|png|webp)$/i', $file));
+                            $imagens = preg_grep('/'. preg_quote($nomeProduto[0], '/') .'/i', $imagens);
 
                             ImagemProduto::factory()->create([
                                 'produto_id' => $produto->id,
@@ -93,7 +97,18 @@ class ProdutoSeeder extends Seeder
 
                     // associa de 1 a 3 categorias aleatórias
                     $produto->categorias()->attach(
-                        $categorias->random(rand(1, 3))->pluck('id')->toArray()
+                        $categorias->filter(function ($query) use ($produto) {
+                            $nome = explode(" ", Str::singular($query->nome));
+                            // if(count($nome) == 2) {
+                            //     return Str::contains($produto->nome, $nome);
+                            // }
+                            return Str::contains($produto->nome, $nome);
+                            
+                            // return Str::startsWith($produto->nome, $categoria->nome);
+                        })
+                        // ->random(rand(1, 2))
+                        ->pluck('id')
+                        ->toArray()
                     );
                 });
             });

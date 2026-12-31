@@ -100,64 +100,6 @@
 
     @push('styles')
         <link rel="stylesheet" href="{{ asset('css/detalhe_produto.css') }}">
-        <style>
-            .home-modal-gallery {
-                display: flex;
-                flex-direction: column-reverse;
-                gap: 0.75rem;
-            }
-            @media (min-width: 768px) {
-                .home-modal-gallery {
-                    flex-direction: row;
-                    align-items: stretch;
-                }
-                .home-modal-thumbs-col {
-                    position: relative;
-                    flex: 0 0 72px;
-                    width: 72px;
-                }
-                .home-modal-thumbs-col .product-thumbs {
-                    position: absolute;
-                    inset: 0;
-                    max-height: 100%;
-                    overflow-y: auto;
-                    overflow-x: hidden;
-                    padding-right: 2px;
-                }
-                .home-modal-main-col {
-                    flex: 1 1 0%;
-                    min-width: 0;
-                }
-            }
-            .home-modal-main-img-box {
-                position: relative;
-                background-color: #f8f9fa;
-                border: 1px solid #e9ecef;
-                border-radius: 0.5rem;
-                overflow: hidden;
-                aspect-ratio: 4 / 5;
-                max-height: 460px;
-                width: 100%;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-            }
-            .home-modal-main-img-box img {
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-                object-position: center;
-                display: block;
-            }
-            .home-modal-fav-btn {
-                flex-shrink: 0;
-            }
-            .home-modal-fav-btn.active {
-                background-color: #dc3545;
-                border-color: #dc3545;
-                color: #ffffff;
-            }
-        </style>
     @endpush
 
     @push('schema')
@@ -205,9 +147,9 @@
                         <div class="categories">
                             @foreach($grupo_categoria as $categoria)
                                 <div class="category-body">
-                                    <a href="{{ url('/busca?q=' . urlencode($categoria->nome_categoria)) }}" class="text-decoration-none text-dark text-center">
+                                    <a href="{{ url('/busca?q=' . urlencode($categoria->nome)) }}" class="text-decoration-none text-dark text-center">
                                         <div class="category-image">
-                                            <img src="{{ asset('storage/' . $categoria->imagem_categoria) }}" alt="Categoria {{ $categoria->nome_categoria }}" width="70" height="70" loading="lazy">
+                                            <img src="{{ asset('storage/' . $categoria->imagem_categoria) }}" alt="Categoria {{ $categoria->nome }}" width="70" height="70" loading="lazy">
                                         </div>
                                         <div class="category-label mt-1">
                                             <p><small>{{ $categoria->nome }}</small></p>
@@ -311,12 +253,12 @@
                     <div class="row g-4">
                         {{-- Coluna Esquerda: Galeria de Imagens --}}
                         <div class="col-12 col-lg-6">
-                            <div class="home-modal-gallery">
-                                <div class="home-modal-thumbs-col">
+                            <div class="modal-gallery">
+                                <div class="modal-thumbs-col">
                                     <div class="product-thumbs" id="modalListaMiniaturas" role="list" aria-label="Miniaturas do produto"></div>
                                 </div>
-                                <div class="home-modal-main-col">
-                                    <div class="home-modal-main-img-box">
+                                <div class="modal-main-col">
+                                    <div class="modal-main-img-box">
                                         <img src="{{ asset('image/banner1.png') }}" alt="Imagem do produto" id="modalImagemPrincipal">
                                     </div>
                                 </div>
@@ -333,7 +275,7 @@
 
                             <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
                                 <h2 class="h4 fw-bold mb-0" id="modalProdutoNome">Produto</h2>
-                                <button type="button" class="product-circle-btn home-modal-fav-btn" id="modalBtnFavorito" aria-label="Marcar como favorito" aria-pressed="false" title="Marcar como favorito">
+                                <button type="button" class="product-circle-btn modal-fav-btn" id="modalBtnFavorito" aria-label="Marcar como favorito" aria-pressed="false" title="Marcar como favorito">
                                     <i class="fa-regular fa-heart" aria-hidden="true"></i>
                                 </button>
                             </div>

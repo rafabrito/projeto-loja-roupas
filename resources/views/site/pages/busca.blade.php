@@ -4,18 +4,6 @@
 @section('description', 'Confira roupas femininas, masculinas e lançamentos na FS Modas. Parcelamento, Pix e entrega para todo o Brasil.')
 
 @section('content')
-<!-- <link rel="canonical" href="{{ url()->current() }}">
-    <meta property="og:locale" content="{{ str_replace('-', '_', app()->getLocale()) }}">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="FS Modas | Roupas Masculinas, Femininas e Moda Online">
-    <meta property="og:description" content="Confira roupas femininas, masculinas e lançamentos na FS Modas. Parcelamento, Pix e entrega para todo o Brasil.">
-    <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:image" content="{{ asset('image/banner1.png') }}">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="FS Modas | Roupas Masculinas, Femininas e Moda Online">
-    <meta name="twitter:description" content="Confira roupas femininas, masculinas e lançamentos na FS Modas. Parcelamento, Pix e entrega para todo o Brasil.">
-    <meta name="twitter:image" content="{{ asset('image/banner1.png') }}"> -->
-
     @php
         $homeUrl = url('/');
         $searchUrl = url()->full();
@@ -145,6 +133,10 @@
             ],
         ];
     @endphp
+
+    @push('styles')
+        <link rel="stylesheet" href="{{ asset('css/detalhe_produto.css') }}">
+    @endpush
 
     @push('schema')
         <x-json-ld :schema="$searchSchema" />
@@ -370,10 +362,18 @@
                                         @elseif($produto['tag'])
                                             <span class="search-badge-tag">{{ $produto['tag'] }}</span>
                                         @endif
+                                        
+                                        @auth
+                                            <button type="button" class="search-fav-btn" aria-label="Favoritar {{ $produto['titulo'] }}">
+                                                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                                            </button>
+                                        @endauth
 
-                                        <button type="button" class="search-fav-btn" aria-label="Favoritar {{ $produto['titulo'] }}">
-                                            <i class="fa-regular fa-heart" aria-hidden="true"></i>
-                                        </button>
+                                        @guest
+                                            <a href="/login" class="text-decoration-none search-fav-btn" aria-label="Favoritar {{ $produto['titulo'] }}">
+                                                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                                            </a>
+                                        @endguest
 
                                         <button class="btn btn-dark search-cart-btn" data-product-id="{{ $produto['id'] }}" aria-label="Adicionar {{ $produto['id'] }} ao carrinho">
                                             <i class="fa-solid fa-cart-plus" aria-hidden="true"></i>
@@ -495,12 +495,12 @@
                     <div class="row g-4">
                         {{-- Coluna Esquerda: Galeria de Imagens --}}
                         <div class="col-12 col-lg-6">
-                            <div class="home-modal-gallery">
-                                <div class="home-modal-thumbs-col">
+                            <div class="modal-gallery">
+                                <div class="modal-thumbs-col">
                                     <div class="product-thumbs" id="modalListaMiniaturas" role="list" aria-label="Miniaturas do produto"></div>
                                 </div>
-                                <div class="home-modal-main-col">
-                                    <div class="home-modal-main-img-box">
+                                <div class="modal-main-col">
+                                    <div class="modal-main-img-box">
                                         <img src="{{ asset('image/banner1.png') }}" alt="Imagem do produto" id="modalImagemPrincipal">
                                     </div>
                                 </div>
@@ -517,7 +517,7 @@
 
                             <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
                                 <h2 class="h4 fw-bold mb-0" id="modalProdutoNome">Produto</h2>
-                                <button type="button" class="product-circle-btn home-modal-fav-btn" id="modalBtnFavorito" aria-label="Marcar como favorito" aria-pressed="false" title="Marcar como favorito">
+                                <button type="button" class="product-circle-btn modal-fav-btn" id="modalBtnFavorito" aria-label="Marcar como favorito" aria-pressed="false" title="Marcar como favorito">
                                     <i class="fa-regular fa-heart" aria-hidden="true"></i>
                                 </button>
                             </div>
