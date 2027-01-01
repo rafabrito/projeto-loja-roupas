@@ -184,26 +184,26 @@
                         <form action="{{ url('/busca') }}" method="GET">
                             <input type="hidden" name="q" value="{{ $termoPesquisa }}">
 
-                            {{-- Categorias --}}
+                            {{-- Marcas --}}
                             <div class="filter-section pt-0 mt-0 border-0">
-                                <h2 class="filter-title">Categorias</h2>
-                                @if(isset($categorias) && $categorias->isNotEmpty())
+                                <h2 class="filter-title">Marcas</h2>
+                                @if(isset($marcas) && $marcas->isNotEmpty())
                                     <ul class="list-unstyled mb-0">
-                                        @foreach($categorias as $categoria)
+                                        @foreach($marcas as $marca)
                                             @php
-                                                $catAtiva = (string) request('categoria') === (string) $categoria->id || request('categoria') === $categoria->nome;
-                                                $catUrl = request()->fullUrlWithQuery(['categoria' => $catAtiva ? null : $categoria->id, 'page' => null]);
+                                                $marcaAtiva = (string) request('marca') === (string) $marca->id || request('marca') === $marca->nome;
+                                                $marcaUrl = request()->fullUrlWithQuery(['marca' => $marcaAtiva ? null : $marca->id, 'page' => null]);
                                             @endphp
                                             <li>
-                                                <a href="{{ $catUrl }}" class="filter-list-link {{ $catAtiva ? 'active' : '' }}">
-                                                    <span>{{ $categoria->nome }}</span>
-                                                    <span class="text-body-secondary small">({{ $categoria->produtos_count }})</span>
+                                                <a href="{{ $marcaUrl }}" class="filter-list-link {{ $marcaAtiva ? 'active' : '' }}">
+                                                    <span>{{ $marca->nome }}</span>
+                                                    <span class="text-body-secondary small">({{ $marca->produtos_count }})</span>
                                                 </a>
                                             </li>
                                         @endforeach
                                     </ul>
                                 @else
-                                    <p class="small text-body-secondary mb-0">Nenhuma categoria encontrada.</p>
+                                    <p class="small text-body-secondary mb-0">Nenhuma marca encontrada.</p>
                                 @endif
                             </div>
 

@@ -30,6 +30,11 @@ class Cliente extends User
         });
     }
 
+    public function carrrinho(): HasOne
+    {
+        return $this->hasOne(Carrinho::class);
+    }
+
     /**
      * O cliente tem muitos endereços
      */

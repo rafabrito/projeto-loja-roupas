@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ProdutoController;
+use App\Http\Controllers\BuscaController;
 use App\Http\Controllers\CarrinhoController;
 use Illuminate\Support\Facades\Route;
 
@@ -12,7 +13,7 @@ Route::get('/produtos/{id}/variantes', [ProdutoController::class, 'variantesPorC
 
 Route::get('/carrinho', [CarrinhoController::class, 'index'])->name('carrinho.index');
 
-Route::get('/busca', [ProdutoController::class, 'busca']);
+Route::get('/busca', [BuscaController::class, 'busca']);
 
 Route::get('/login', function() {
     return view('site.pages.login');
